@@ -102,7 +102,7 @@ const EV_DATA = [
     "badge": "글로벌 판매 1위 / 신형 주니퍼",
     "badgeEn": "#1 Global Best-Seller / Juniper Refresh",
     "rangeCycle": "WLTP",
-    "sourceNote": "Tesla Official / WLTP 568km (19\") / Korea MOTIE 476km",
+    "sourceNote": "Tesla Official / WLTP 568km (19\") / Korea MOTIE 505km (RWD 5,299만~)",
     "specs": {
       "batteryKwh": 78.4,
       "rangeKm": 568,
@@ -116,15 +116,15 @@ const EV_DATA = [
       "weightKg": 1992
     },
     "prices": {
-      "us": 48990,
+      "us": 49990,
       "cn": 263500,
-      "kr": 6099,
+      "kr": 6699,
       "eu": 54990
     },
     "quarterlySales": {
       "2024 Q1": 265000,
       "2024 Q2": 292000,
-      "2024 Q3": 310000,
+      "2024 Q3": 298000,
       "2024 Q4": 325000,
       "2025 Q1": 248000,
       "2025 Q2": 285000,
@@ -187,7 +187,7 @@ const EV_DATA = [
     "quarterlySales": {
       "2024 Q1": 112000,
       "2024 Q2": 138000,
-      "2024 Q3": 145000,
+      "2024 Q3": 138000,
       "2024 Q4": 156000,
       "2025 Q1": 128000,
       "2025 Q2": 141000,
@@ -795,7 +795,7 @@ const EV_DATA = [
     "badge": "CTB 배터리 일체형 530마력 세단",
     "badgeEn": "Cell-to-Body (CTB) 530hp Sports Sedan",
     "rangeCycle": "WLTP",
-    "sourceNote": "BYD Official / WLTP 520km (AWD) / 570km (RWD)",
+    "sourceNote": "BYD Official (Dynamic AWD) / 82.5kWh Blade / WLTP 520km / Korea 407km",
     "specs": {
       "batteryKwh": 82.5,
       "rangeKm": 520,
@@ -811,7 +811,7 @@ const EV_DATA = [
     "prices": {
       "us": null,
       "cn": 179800,
-      "kr": 4750,
+      "kr": 4690,
       "eu": 49990
     },
     "quarterlySales": {
@@ -921,7 +921,7 @@ const EV_DATA = [
     "badge": "모델 Y 주니퍼 정조준 고성능 SUV",
     "badgeEn": "691hp High-Tech SUV Challenging Model Y",
     "rangeCycle": "CLTC",
-    "sourceNote": "Xiaomi MIIT & Official Spec / 101.7kWh / CLTC 760km",
+    "sourceNote": "Xiaomi EV Official (YU7 Max AWD) / 101.7kWh Qilin / CLTC 760km (Base RWD ¥253,500~)",
     "specs": {
       "batteryKwh": 101.7,
       "rangeKm": 760,
@@ -936,7 +936,7 @@ const EV_DATA = [
     },
     "prices": {
       "us": null,
-      "cn": 259900,
+      "cn": 329900,
       "kr": null,
       "eu": null
     },
@@ -1047,15 +1047,15 @@ const EV_DATA = [
     "badge": "800V SEA 플랫폼 · 13분 초급속 충전",
     "badgeEn": "800V SEA Platform & 13-Min Fast Charging",
     "rangeCycle": "WLTP",
-    "sourceNote": "Zeekr Europe Official / 100kWh / WLTP 543–615km",
+    "sourceNote": "Zeekr Official (Privilege/Ultra AWD 100kWh) / WLTP 545km (KR Pro RWD 5,299만~)",
     "specs": {
       "batteryKwh": 100,
-      "rangeKm": 615,
+      "rangeKm": 545,
       "powerHp": 637,
       "zeroToHundred": 3.8,
       "topSpeedKmh": 210,
       "chargingKw": 420,
-      "chargeTimeMin": 13,
+      "chargeTimeMin": 15,
       "architectureV": 800,
       "drivetrain": "AWD",
       "weightKg": 2475
@@ -1063,8 +1063,8 @@ const EV_DATA = [
     "prices": {
       "us": null,
       "cn": 229900,
-      "kr": 5990,
-      "eu": 52990
+      "kr": 6999,
+      "eu": 64990
     },
     "quarterlySales": {
       "2024 Q1": 0,
@@ -1110,7 +1110,7 @@ const EV_DATA = [
     "badge": "e-플랫폼 3.0 Evo · 한국/유럽 출시",
     "badgeEn": "e-Platform 3.0 Evo Global Mid-size SUV",
     "rangeCycle": "WLTP",
-    "sourceNote": "BYD Europe & Korea Official / 91.3kWh (82.5kWh RWD) / WLTP 502km",
+    "sourceNote": "BYD Official (AWD 530hp) / 91.3kWh EU · 82.5kWh KR / WLTP 502km (KR RWD 4,490만~)",
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/2025_BYD_Sealion_7_Performance_front.jpg/960px-2025_BYD_Sealion_7_Performance_front.jpg",
     "officialUrl": "https://www.byd.com/eu/electric-cars/sealion-7",
     "officialUrlKo": "https://www.bydauto.kr/",
@@ -1129,7 +1129,7 @@ const EV_DATA = [
     "prices": {
       "us": null,
       "cn": 189800,
-      "kr": 4490,
+      "kr": 5390,
       "eu": 47990
     },
     "quarterlySales": {
@@ -1677,7 +1677,7 @@ const EV_DATA = [
     "badge": "Cd 0.21 초저공기저항 · 84kWh 신형",
     "badgeEn": "Cd 0.21 Streamliner · 84 kWh Refresh",
     "rangeCycle": "WLTP",
-    "sourceNote": "Hyundai Official / 84.0kWh 4th-Gen / WLTP 614km+ / Korea 524km+",
+    "sourceNote": "Hyundai Official (The New 84kWh) / WLTP 614km / Korea MOTIE 562km (E-Lite 2WD)",
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Hyundai_Ioniq_6_CE1_PE_%E2%80%93_Seoul_Mobility_Show_2025_%2801%29.jpg/960px-Hyundai_Ioniq_6_CE1_PE_%E2%80%93_Seoul_Mobility_Show_2025_%2801%29.jpg",
     "officialUrl": "https://www.hyundai.com/worldwide/en/eco/ioniq6/highlights",
     "officialUrlKo": "https://www.hyundai.com/kr/ko/e/vehicles/ioniq6/intro",
@@ -1696,7 +1696,7 @@ const EV_DATA = [
     "prices": {
       "us": 42450,
       "cn": null,
-      "kr": 5060,
+      "kr": 5064,
       "eu": 54000
     },
     "quarterlySales": {
@@ -1740,7 +1740,7 @@ const EV_DATA = [
     "badge": "스포티지급 정통 패밀리 전기 SUV",
     "badgeEn": "Global Family Electric SUV",
     "rangeCycle": "WLTP",
-    "sourceNote": "Kia Official / 81.4kWh NCM (KR/EU) & 88.1kWh (CN) / WLTP 530km",
+    "sourceNote": "Kia Official (81.4kWh NCM KR/EU) / WLTP 530km / Korea MOTIE 460km",
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/2024_Kia_EV5_Earth_Exclusive_AWD_%28Thailand%29_front_view.png/960px-2024_Kia_EV5_Earth_Exclusive_AWD_%28Thailand%29_front_view.png",
     "officialUrl": "https://worldwide.kia.com/int/ev5",
     "officialUrlKo": "https://www.kia.com/kr/vehicles/ev5",
@@ -1759,7 +1759,7 @@ const EV_DATA = [
     "prices": {
       "us": null,
       "cn": 149800,
-      "kr": 4650,
+      "kr": 4855,
       "eu": 45990
     },
     "quarterlySales": {
@@ -1803,7 +1803,7 @@ const EV_DATA = [
     "badge": "제네시스 전용 전기차 · 27인치 OLED",
     "badgeEn": "Genesis Dedicated Luxury BEV · 84 kWh",
     "rangeCycle": "WLTP",
-    "sourceNote": "Genesis Official (2025 Refresh) / 84.0kWh / WLTP 517km / Korea 481km(2WD)",
+    "sourceNote": "Genesis Official (2025 Refresh 84kWh AWD) / WLTP 517km (KR 2WD 6,490만 / 481km)",
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/2025_Genesis_GV60_Auto_Zuerich_2025_DSC_3347.jpg/960px-2025_Genesis_GV60_Auto_Zuerich_2025_DSC_3347.jpg",
     "officialUrl": "https://www.genesis.com/us/en/gv60",
     "officialUrlKo": "https://www.genesis.com/kr/ko/models/luxury-suv-genesis/gv60.html",
@@ -1822,7 +1822,7 @@ const EV_DATA = [
     "prices": {
       "us": 52350,
       "cn": 285800,
-      "kr": 6490,
+      "kr": 6851,
       "eu": 63200
     },
     "quarterlySales": {
@@ -1866,15 +1866,15 @@ const EV_DATA = [
     "badge": "노이어 클라쎄 800V · WLTP 800km",
     "badgeEn": "Next-Gen Neue Klasse 800V / 800km WLTP",
     "rangeCycle": "WLTP",
-    "sourceNote": "BMW Group Official / Gen6 eDrive 800V / WLTP up to 800km",
+    "sourceNote": "BMW Official (iX3 50 xDrive NA5) / 108.7kWh Net / WLTP 805km / 400kW (21m)",
     "specs": {
-      "batteryKwh": 100,
-      "rangeKm": 800,
+      "batteryKwh": 108.7,
+      "rangeKm": 805,
       "powerHp": 469,
-      "zeroToHundred": 4.5,
+      "zeroToHundred": 4.9,
       "topSpeedKmh": 210,
       "chargingKw": 400,
-      "chargeTimeMin": 15,
+      "chargeTimeMin": 21,
       "architectureV": 800,
       "drivetrain": "AWD",
       "weightKg": 2180
@@ -1883,7 +1883,7 @@ const EV_DATA = [
       "us": 59900,
       "cn": 405000,
       "kr": 8600,
-      "eu": 68900
+      "eu": 70900
     },
     "quarterlySales": {
       "2024 Q1": 0,
@@ -2118,15 +2118,15 @@ const EV_DATA = [
     "badge": "차세대 MB.EA 전용 플랫폼 · 715km",
     "badgeEn": "Dedicated 800V MB.EA Platform / 715km WLTP",
     "rangeCycle": "WLTP",
-    "sourceNote": "Mercedes-Benz MB.EA Official Spec / 94kWh / WLTP 715km",
+    "sourceNote": "Mercedes-Benz Official (GLC 400 4MATIC EQ) / 94.0kWh Net / WLTP 715km / 330kW (22m)",
     "specs": {
       "batteryKwh": 94,
       "rangeKm": 715,
-      "powerHp": 483,
+      "powerHp": 489,
       "zeroToHundred": 4.3,
       "topSpeedKmh": 210,
       "chargingKw": 330,
-      "chargeTimeMin": 20,
+      "chargeTimeMin": 22,
       "architectureV": 800,
       "drivetrain": "AWD",
       "weightKg": 2320
@@ -2496,7 +2496,7 @@ const EV_DATA = [
     "badge": "폭스바겐 쿠페형 전기 SUV · 한국 출시",
     "badgeEn": "Aerodynamic Electric Coupe-SUV",
     "rangeCycle": "WLTP",
-    "sourceNote": "VW Official / 82kWh (77kWh net) / WLTP 556km / Korea MOTIE 434km",
+    "sourceNote": "VW Official (2026 ID.5 Pro) / 82kWh / WLTP 556km / Korea MOTIE 451km (Lite 5,299만~)",
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Volkswagen_ID.5_GTX_1X7A0318.jpg/960px-Volkswagen_ID.5_GTX_1X7A0318.jpg",
     "officialUrl": "https://www.volkswagen.co.uk/en/electric-and-hybrid/electric-cars/id5.html",
     "officialUrlKo": "https://www.volkswagen.co.kr/",
@@ -2515,7 +2515,7 @@ const EV_DATA = [
     "prices": {
       "us": null,
       "cn": null,
-      "kr": 6090,
+      "kr": 6141,
       "eu": 51575
     },
     "quarterlySales": {
@@ -2685,7 +2685,7 @@ const EV_DATA = [
     "badge": "Cd 0.21 · WLTP 756km 초장거리",
     "badgeEn": "Cd 0.21 · 756 km WLTP on 800V PPE",
     "rangeCycle": "WLTP",
-    "sourceNote": "Audi Official / 100kWh (94.9kWh net) PPE / WLTP 756km",
+    "sourceNote": "Audi Official (A6 Sportback e-tron) / 100kWh PPE / WLTP 756km / KR Advanced 9,459만",
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Audi_A6_e-tron_IMG_3090_%28cropped%29.jpg/960px-Audi_A6_e-tron_IMG_3090_%28cropped%29.jpg",
     "officialUrl": "https://www.audiusa.com/en/",
     "officialUrlKo": "https://www.audi.co.kr/kr/web/ko/models.html",
@@ -2704,7 +2704,7 @@ const EV_DATA = [
     "prices": {
       "us": 65900,
       "cn": null,
-      "kr": 8900,
+      "kr": 9459,
       "eu": 75600
     },
     "quarterlySales": {
@@ -3137,17 +3137,17 @@ const BRAND_QUARTERLY_SUMMARY = {
     "origin": "US",
     "color": "#3b82f6",
     "sales": {
-      "2024 Q1": 386.8,
-      "2024 Q2": 443.9,
-      "2024 Q3": 462.9,
-      "2024 Q4": 495.6,
-      "2025 Q1": 362,
-      "2025 Q2": 418.5,
-      "2025 Q3": 439.2,
-      "2025 Q4": 478,
-      "2026 Q1": 405,
-      "2026 Q2": 448.2,
-      "2026 Q3": 467
+      "2024 Q1": 391.8,
+      "2024 Q2": 450.7,
+      "2024 Q3": 464.6,
+      "2024 Q4": 505.9,
+      "2025 Q1": 397.4,
+      "2025 Q2": 449.2,
+      "2025 Q3": 474.8,
+      "2025 Q4": 492.5,
+      "2026 Q1": 431.8,
+      "2026 Q2": 460.4,
+      "2026 Q3": 478.9
     }
   },
   "Geely": {
@@ -3198,13 +3198,13 @@ const BRAND_QUARTERLY_SUMMARY = {
       "2024 Q2": 144,
       "2024 Q3": 152.8,
       "2024 Q4": 158.2,
-      "2025 Q1": 148,
-      "2025 Q2": 172.5,
-      "2025 Q3": 186,
-      "2025 Q4": 194.5,
-      "2026 Q1": 176,
-      "2026 Q2": 195,
-      "2026 Q3": 208.5
+      "2025 Q1": 156,
+      "2025 Q2": 205.9,
+      "2025 Q3": 236.3,
+      "2025 Q4": 246.2,
+      "2026 Q1": 226.9,
+      "2026 Q2": 249.2,
+      "2026 Q3": 263
     }
   },
   "Xiaomi": {
@@ -3279,8 +3279,8 @@ const BRAND_QUARTERLY_SUMMARY = {
       "2025 Q3": 61.5,
       "2025 Q4": 72,
       "2026 Q1": 68.5,
-      "2026 Q2": 76.2,
-      "2026 Q3": 81.4
+      "2026 Q2": 82.6,
+      "2026 Q3": 94.8
     }
   }
 };
