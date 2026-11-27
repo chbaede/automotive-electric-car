@@ -150,7 +150,7 @@ const I18N = {
         <li><strong>제원 및 공식 홈페이지:</strong> 각 제조사 공식 제원표 기준이며, 카드마다 주행거리 인증 기준(<code>WLTP</code> / <code>EPA</code> / <code>CLTC</code>), 실차 이미지(Wikimedia Commons 라이선스), 제조사 공식 홈페이지 바로가기 링크를 제공합니다.</li>
         <li><strong>판매량:</strong> 모델별 분기 판매량은 제조사 실적 발표와 시장조사 보도를 바탕으로 한 <strong>추정치</strong>이며, 최근 분기는 잠정치입니다. 구매·투자 판단 전에는 공식 자료를 확인하세요.</li>
         <li><strong>가격·환율:</strong> 미국(USD, 보조금 전 MSRP), 중국(CNY, 공식 시작가), 한국(만 원, 세제혜택 후·보조금 전), 유럽(EUR, 독일 부가세 포함). 환산 기준 <code>1 USD = 1,380 KRW = 7.20 CNY = 0.92 EUR</code>.</li>
-        <li>최종 업데이트: <time datetime="2026-10-25">2026년 10월 25일</time></li>
+        <li>최종 업데이트: <time datetime="2026-11-27">2026년 11월 27일</time></li>
       </ul>
     `
   },
@@ -318,7 +318,7 @@ const I18N = {
         <li><strong>Specs & Official Links:</strong> Based on official manufacturer specifications. Each card states its range cycle (<code>WLTP</code> / <code>EPA</code> / <code>CLTC</code>), shows a real vehicle photo (Wikimedia Commons), and links directly to the automaker's official website.</li>
         <li><strong>Sales:</strong> Per-model quarterly sales are <strong>estimates</strong> derived from manufacturer reports and market research coverage; the latest quarters are preliminary. Check official sources before making purchase or investment decisions.</li>
         <li><strong>Prices & FX:</strong> USA (USD MSRP before incentives), China (CNY official starting price), South Korea (KRW after tax benefit, before subsidy), Europe (EUR, German price incl. VAT). Conversion: <code>1 USD = 1,380 KRW = 7.20 CNY = 0.92 EUR</code>.</li>
-        <li>Last updated: <time datetime="2026-10-25">October 25, 2026</time></li>
+        <li>Last updated: <time datetime="2026-11-27">November 27, 2026</time></li>
       </ul>
     `
   }

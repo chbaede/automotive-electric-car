@@ -4,7 +4,7 @@
  * Architecture
  * - data.js  : EV_DATA, REGIONS, QUARTERS, BRAND_QUARTERLY_SUMMARY, EXCHANGE_RATES (pure data)
  * - i18n.js  : I18N UI strings (ko / en)
- * - app.js   : state + rendering. All clicks go through one delegated handler ([data-action]).
+ * - app.js   : state + rendering. All clicks use one delegated handler ([data-action]).
  *
  * Adding a vehicle or region only requires editing data.js.
  */
@@ -27,41 +27,43 @@
     DE: "rgba(245, 158, 11, 0.85)",
     JP: "rgba(99, 102, 241, 0.85)"
   };
-  const SORTERS = {
-    "sales-desc": (a, b) => salesFor(b) - salesFor(a),
-    "range-desc": (a, b) => b.specs.rangeKm - a.specs.rangeKm,
-    "power-desc": (a, b) => b.specs.powerHp - a.specs.powerHp,
-    "accel-asc": (a, b) => a.specs.zeroToHundred - b.specs.zeroToHundred,
-    "charge-asc": (a, b) => a.specs.chargeTimeMin - b.specs.chargeTimeMin,
-    "price-kr-asc": byPrice("kr"),
-    "price-us-asc": byPrice("us"),
-    "price-cn-asc": byPrice("cn"),
-    "price-eu-asc": byPrice("eu"),
-    "year-desc": (a, b) => b.releaseYear - a.releaseYear || salesFor(b) - salesFor(a)
-  };
   const QUICK_FILTERS = { "800v": "only800V", new: "onlyNew", best: "onlyBestSeller" };
 
-  // Inline SVG silhouette fallback if a vehicle photo fails to load
-  const FALLBACK_PATHS = {
-    SUV: "M55 128 L82 84 C90 72 104 66 125 66 L235 66 C255 66 272 75 284 90 L318 98 C332 102 342 112 344 128 Z",
-    SEDAN: "M50 128 L88 90 C102 76 120 72 145 72 L225 72 C248 72 268 82 285 96 L325 104 C338 108 345 116 346 128 Z",
-    TRUCK: "M48 128 L68 78 L195 78 L212 100 L338 100 L344 128 Z"
-  };
-  window.__evFallbackSvg = (seg = "SUV") => {
-    const body = FALLBACK_PATHS[seg] || FALLBACK_PATHS.SUV;
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 180"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#1e293b"/></linearGradient></defs><rect width="400" height="180" fill="url(#g)"/><path d="${body}" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="3" stroke-linejoin="round"/><circle cx="115" cy="130" r="20" fill="#0f172a" stroke="#94a3b8" stroke-width="4"/><circle cx="285" cy="130" r="20" fill="#0f172a" stroke="#94a3b8" stroke-width="4"/></svg>`;
-    return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
-  };
+  // Pre-encoded SVG silhouette fallbacks (computed once, no window globals or inline onerror)
+  const FALLBACK_SVGS = Object.fromEntries(
+    Object.entries({
+      SUV: "M55 128 L82 84 C90 72 104 66 125 66 L235 66 C255 66 272 75 284 90 L318 98 C332 102 342 112 344 128 Z",
+      SEDAN: "M50 128 L88 90 C102 76 120 72 145 72 L225 72 C248 72 268 82 285 96 L325 104 C338 108 345 116 346 128 Z",
+      TRUCK: "M48 128 L68 78 L195 78 L212 100 L338 100 L344 128 Z"
+    }).map(([seg, body]) => {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 180"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#1e293b"/></linearGradient></defs><rect width="400" height="180" fill="url(#g)"/><path d="${body}" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="3" stroke-linejoin="round"/><circle cx="115" cy="130" r="20" fill="#0f172a" stroke="#94a3b8" stroke-width="4"/><circle cx="285" cy="130" r="20" fill="#0f172a" stroke="#94a3b8" stroke-width="4"/></svg>`;
+      return [seg, `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`];
+    })
+  );
 
+  // Pre-computed immutable indexes (built once at startup)
   const EV_BY_ID = new Map(EV_DATA.map(ev => [ev.id, ev]));
+  const ALL_ORIGIN_CODES = Object.keys(REGIONS).filter(k => k !== "ALL");
+  const NON_CN_CODES = ALL_ORIGIN_CODES.filter(k => k !== "CN");
+  const REGION_COUNTS = Object.fromEntries(
+    ALL_ORIGIN_CODES.map(code => [code, EV_DATA.filter(e => e.origin === code).length])
+  );
+  const NO_CN_COUNT = EV_DATA.length - (REGION_COUNTS.CN || 0);
+  const SEARCH_INDEX = new Map(
+    EV_DATA.map(ev => [
+      ev.id,
+      [
+        ev.brand, ev.brandKo, ev.name, ev.nameKo, ev.nameEn, ev.segment, ev.segmentEn,
+        ev.badge, ev.badgeEn, ...(ev.highlights || []), ...(ev.highlightsEn || [])
+      ].filter(Boolean).join(" ").toLowerCase()
+    ])
+  );
+
   const $ = id => document.getElementById(id);
 
   // ---------------------------------------------------------------- state
   const prefs = loadPrefs();
   const urlLang = new URLSearchParams(location.search).get("lang");
-
-  const ALL_ORIGIN_CODES = Object.keys(REGIONS).filter(k => k !== "ALL");
-  const NON_CN_CODES = ALL_ORIGIN_CODES.filter(k => k !== "CN");
 
   const state = {
     lang: urlLang === "en" || urlLang === "ko" ? urlLang : prefs.lang || "ko",
@@ -100,7 +102,7 @@
         JSON.stringify({ lang: state.lang, theme: state.theme, currencyMode: state.currencyMode })
       );
     } catch {
-      /* storage unavailable (private mode) — ignore */
+      /* storage unavailable (private mode) */
     }
   }
 
@@ -129,6 +131,19 @@
     }
     return qs[period] || 0;
   }
+
+  const SORTERS = {
+    "sales-desc": (a, b) => salesFor(b) - salesFor(a),
+    "range-desc": (a, b) => b.specs.rangeKm - a.specs.rangeKm,
+    "power-desc": (a, b) => b.specs.powerHp - a.specs.powerHp,
+    "accel-asc": (a, b) => a.specs.zeroToHundred - b.specs.zeroToHundred,
+    "charge-asc": (a, b) => a.specs.chargeTimeMin - b.specs.chargeTimeMin,
+    "price-kr-asc": byPrice("kr"),
+    "price-us-asc": byPrice("us"),
+    "price-cn-asc": byPrice("cn"),
+    "price-eu-asc": byPrice("eu"),
+    "year-desc": (a, b) => b.releaseYear - a.releaseYear || salesFor(b) - salesFor(a)
+  };
 
   function qoqChange(ev, period = state.period) {
     const idx = QUARTERS.indexOf(period);
@@ -170,7 +185,6 @@
       const approx = market !== "kr";
       return isKo() ? formatManWon(manWon, approx) : `${approx ? "~" : ""}₩${(manWon / 100).toFixed(1)}M`;
     }
-    // local
     if (market === "us") return `$${fmt(amount)}`;
     if (market === "cn") return `¥${fmt(amount)}`;
     if (market === "eu") return `€${fmt(amount)}`;
@@ -216,27 +230,15 @@
       if (state.only800V && ev.specs.architectureV < 800) return false;
       if (state.onlyNew && !ev.isNew) return false;
       if (state.onlyBestSeller && !ev.isBestSeller) return false;
-      if (q && !searchIndex.get(ev.id).includes(q)) return false;
+      if (q && !SEARCH_INDEX.get(ev.id).includes(q)) return false;
       return true;
     }).sort(SORTERS[state.sortBy] || SORTERS["sales-desc"]);
   }
 
-  // Pre-computed lowercase search text per vehicle (built once)
-  const searchIndex = new Map(
-    EV_DATA.map(ev => [
-      ev.id,
-      [
-        ev.brand, ev.brandKo, ev.name, ev.nameKo, ev.nameEn, ev.segment, ev.segmentEn,
-        ev.badge, ev.badgeEn, ...(ev.highlights || []), ...(ev.highlightsEn || [])
-      ].filter(Boolean).join(" ").toLowerCase()
-    ])
-  );
-
   // ---------------------------------------------------------------- static / language-dependent UI
   function renderLanguage() {
     const d = t();
-    const html = document.documentElement;
-    html.lang = state.lang;
+    document.documentElement.lang = state.lang;
     document.title = d.meta.title;
     document.querySelector('meta[name="description"]').setAttribute("content", d.meta.description);
 
@@ -290,9 +292,7 @@
     $("themeToggleIcon").textContent = dark ? "🌙" : "☀️";
     $("themeToggleLabel").textContent = d.themeLabels[state.theme];
     $("currencyToggleLabel").textContent = d.currencyLabels[state.currencyMode];
-    if ($("currencyToggleShortLabel")) {
-      $("currencyToggleShortLabel").textContent = d.currencyShortLabels[state.currencyMode];
-    }
+    $("currencyToggleShortLabel").textContent = d.currencyShortLabels[state.currencyMode];
     document.querySelector('meta[name="theme-color"]').setAttribute("content", dark ? "#020617" : "#f8fafc");
 
     Object.entries(QUICK_FILTERS).forEach(([key, prop]) => {
@@ -314,7 +314,6 @@
     const d = t();
     const allActive = state.selectedRegions.size === 0;
     const noCnActive = isExcludeChinaPresetActive();
-    const noCnCount = EV_DATA.filter(e => e.origin !== "CN").length;
 
     const allBtnHtml = `
       <button type="button" data-action="region" data-region="ALL" aria-pressed="${allActive}"
@@ -328,19 +327,17 @@
         class="region-pill ${noCnActive ? "active" : ""} px-2.5 sm:px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1 shrink-0"
         title="${d.multiRegionHint}">
         <span>${d.excludeCNChip}</span>
-        <span class="opacity-75 font-mono text-[11px] sm:text-xs">(${noCnCount})</span>
+        <span class="opacity-75 font-mono text-[11px] sm:text-xs">(${NO_CN_COUNT})</span>
       </button>`;
 
     const countryBtnsHtml = ALL_ORIGIN_CODES.map(code => {
-      const meta = REGIONS[code];
-      const count = EV_DATA.filter(e => e.origin === code).length;
       const active = state.selectedRegions.has(code);
       return `
         <button type="button" data-action="region" data-region="${code}" aria-pressed="${active}"
           class="region-pill ${active ? "active" : ""} px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1 sm:gap-1.5 shrink-0"
           title="${d.multiRegionHint}">
-          <span aria-hidden="true">${meta.flag}</span><span>${regionLabel(code)}</span>
-          <span class="opacity-75 font-mono text-[11px] sm:text-xs">(${count})</span>
+          <span aria-hidden="true">${REGIONS[code].flag}</span><span>${regionLabel(code)}</span>
+          <span class="opacity-75 font-mono text-[11px] sm:text-xs">(${REGION_COUNTS[code]})</span>
         </button>`;
     }).join("");
 
@@ -348,13 +345,13 @@
   }
 
   function renderBrandChips() {
-    const pool = EV_DATA.filter(e => isRegionMatch(e.origin));
     const brands = new Map();
-    pool.forEach(e => {
+    for (const e of EV_DATA) {
+      if (!isRegionMatch(e.origin)) continue;
       const entry = brands.get(e.brand) || { brand: e.brand, brandKo: e.brandKo, count: 0 };
       entry.count += 1;
       brands.set(e.brand, entry);
-    });
+    }
 
     const allActive = state.selectedBrands.size === 0;
     $("brandFilterGroup").innerHTML =
@@ -372,21 +369,27 @@
         .join("");
   }
 
-  // ---------------------------------------------------------------- KPIs
+  // ---------------------------------------------------------------- KPIs (single pass)
   function renderKPIs(list) {
     const d = t().kpi;
     const pool = list.length ? list : EV_DATA;
-    const best = cmp => pool.reduce((a, b) => (cmp(a, b) <= 0 ? a : b));
     const p = periodLabel();
 
-    const seller = best(SORTERS["sales-desc"]);
-    const range = best(SORTERS["range-desc"]);
-    const accel = best(SORTERS["accel-asc"]);
-    const charge = best(SORTERS["charge-asc"]);
+    let seller = pool[0], sellerVal = salesFor(pool[0]);
+    let range = pool[0], accel = pool[0], charge = pool[0];
+
+    for (let i = 1; i < pool.length; i++) {
+      const ev = pool[i];
+      const s = salesFor(ev);
+      if (s > sellerVal) { seller = ev; sellerVal = s; }
+      if (ev.specs.rangeKm > range.specs.rangeKm) range = ev;
+      if (ev.specs.zeroToHundred < accel.specs.zeroToHundred) accel = ev;
+      if (ev.specs.chargeTimeMin < charge.specs.chargeTimeMin) charge = ev;
+    }
 
     const cards = [
       { title: d.salesTitle(p), badge: d.salesBadge, color: "text-sky-600 dark:text-sky-400", ev: seller,
-        val: d.salesVal(fmt(salesFor(seller)), p) },
+        val: d.salesVal(fmt(sellerVal), p) },
       { title: d.rangeTitle, badge: d.rangeBadge, color: "text-emerald-600 dark:text-emerald-400", ev: range,
         val: `${range.specs.rangeKm} km (${range.rangeCycle} · ${range.specs.batteryKwh} kWh)` },
       { title: d.accelTitle, badge: d.accelBadge, color: "text-rose-600 dark:text-rose-400", ev: accel,
@@ -429,6 +432,13 @@
       </div>`;
   }
 
+  const COMPARE_CARD_ON = ["border-sky-500/80", "ring-1", "ring-sky-500/40"];
+  const COMPARE_CARD_OFF = ["border-slate-200", "dark:border-slate-800/90"];
+  const COMPARE_BTN_CARD_ON = "px-3 py-1.5 rounded-xl text-xs font-semibold transition bg-sky-500 text-white shadow-md shadow-sky-500/25";
+  const COMPARE_BTN_CARD_OFF = "px-3 py-1.5 rounded-xl text-xs font-semibold transition bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700";
+  const COMPARE_BTN_TABLE_ON = "px-2 py-1 rounded text-[11px] font-semibold bg-sky-500 text-white";
+  const COMPARE_BTN_TABLE_OFF = "px-2 py-1 rounded text-[11px] font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700";
+
   function cardHtml(ev, index) {
     const d = t();
     const origin = REGIONS[ev.origin];
@@ -438,7 +448,8 @@
     const rangePct = Math.min(100, Math.round((ev.specs.rangeKm / 800) * 100));
     const powerPct = Math.min(100, Math.round((ev.specs.powerHp / 850) * 100));
     const url = officialLink(ev);
-    const imgSrc = ev.imageUrl || window.__evFallbackSvg(ev.segmentCode);
+    const imgSrc = ev.imageUrl || FALLBACK_SVGS[ev.segmentCode] || FALLBACK_SVGS.SUV;
+    const imgLoadAttrs = index < 3 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
 
     let qoqBadge = "";
     if (qoq === "NEW") {
@@ -449,26 +460,26 @@
     }
 
     return `
-      <article class="ev-card cv-auto glass-card rounded-2xl border ${selected ? "border-sky-500/80 ring-1 ring-sky-500/40" : "border-slate-200 dark:border-slate-800/90"} overflow-hidden flex flex-col justify-between group">
+      <article data-card-id="${ev.id}" class="ev-card cv-auto glass-card rounded-2xl border ${(selected ? COMPARE_CARD_ON : COMPARE_CARD_OFF).join(" ")} overflow-hidden flex flex-col justify-between group">
         <div>
-          <!-- Vehicle Photo Banner -->
           <div class="relative h-44 sm:h-48 w-full bg-slate-200 dark:bg-slate-900 overflow-hidden">
             <img
               src="${imgSrc}"
               alt="${brandLabel(ev)} ${ev.name}"
-              loading="lazy"
+              width="640"
+              height="360"
+              ${imgLoadAttrs}
               decoding="async"
               referrerpolicy="no-referrer"
-              onerror="this.onerror=null;this.src=window.__evFallbackSvg('${ev.segmentCode}')"
+              data-seg="${ev.segmentCode}"
               class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
             />
-            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-slate-950/35 pointer-events-none"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/15 to-slate-950/35 pointer-events-none"></div>
 
-            <!-- Top Overlay: Rank + Country/Brand + 800V/NEW Badges -->
             <div class="absolute top-3 inset-x-3 flex items-center justify-between gap-2">
               <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="w-6 h-6 rounded-lg bg-slate-950/80 backdrop-blur-md border border-white/20 font-mono text-xs font-bold text-sky-400 flex items-center justify-center shadow">${index + 1}</span>
-                <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-950/75 backdrop-blur-md text-white border border-white/20 shadow">${origin.flag} ${brandLabel(ev)}</span>
+                <span class="w-6 h-6 rounded-lg bg-slate-950/80 border border-white/20 font-mono text-xs font-bold text-sky-400 flex items-center justify-center shadow">${index + 1}</span>
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-950/75 text-white border border-white/20 shadow">${origin.flag} ${brandLabel(ev)}</span>
               </div>
               <div class="flex items-center gap-1 shrink-0">
                 ${ev.specs.architectureV >= 800 ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-500/90 text-slate-950 shadow">${ev.specs.architectureV}V</span>` : ""}
@@ -476,22 +487,12 @@
               </div>
             </div>
 
-            <!-- Bottom Overlay: Segment + Release Year + Official Site Quick Link -->
-            <div class="absolute bottom-2.5 inset-x-3 flex items-end justify-between gap-2">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="text-[11px] text-slate-100 bg-slate-950/70 backdrop-blur-md px-2 py-0.5 rounded-md border border-white/15">${segmentLabel(ev)}</span>
-                <span class="text-[11px] text-slate-200 font-mono bg-slate-950/60 backdrop-blur-md px-1.5 py-0.5 rounded">${ev.releaseYear}${d.modelYearSuffix}</span>
-              </div>
-              ${url ? `
-                <a href="${url}" target="_blank" rel="noopener noreferrer"
-                  class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white/90 hover:bg-white text-slate-900 shadow-md transition flex items-center gap-1 shrink-0"
-                  title="${d.officialSiteBtn}">
-                  <span>${d.officialSiteShort}</span>
-                </a>` : ""}
+            <div class="absolute bottom-2.5 inset-x-3 flex items-center gap-1.5">
+              <span class="text-[11px] text-slate-100 bg-slate-950/75 px-2 py-0.5 rounded-md border border-white/15">${segmentLabel(ev)}</span>
+              <span class="text-[11px] text-slate-200 font-mono bg-slate-950/65 px-1.5 py-0.5 rounded">${ev.releaseYear}${d.modelYearSuffix}</span>
             </div>
           </div>
 
-          <!-- Card Body -->
           <div class="p-4 sm:p-5 pb-0">
             <div class="mb-3">
               <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-300 transition leading-snug">${ev.name}</h3>
@@ -552,7 +553,6 @@
           </div>
         </div>
 
-        <!-- Card Footer: Source + Official Homepage + Compare Button -->
         <div class="px-4 sm:px-5 py-3 border-t border-slate-200 dark:border-slate-800/80 flex items-center justify-between gap-2 bg-slate-50/50 dark:bg-slate-900/40">
           <span class="text-[10px] text-slate-500 truncate flex-1" title="${ev.sourceNote}">📌 ${ev.sourceNote}</span>
           <div class="flex items-center gap-1.5 shrink-0">
@@ -561,10 +561,8 @@
                 class="px-2.5 py-1.5 rounded-xl text-xs font-medium bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 transition">
                 ${d.officialSiteBtn}
               </a>` : ""}
-            <button type="button" data-action="compare" data-id="${ev.id}" aria-pressed="${selected}"
-              class="px-3 py-1.5 rounded-xl text-xs font-semibold transition ${selected
-                ? "bg-sky-500 text-white shadow-md shadow-sky-500/25"
-                : "bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700"}">
+            <button type="button" data-action="compare" data-context="card" data-id="${ev.id}" aria-pressed="${selected}"
+              class="${selected ? COMPARE_BTN_CARD_ON : COMPARE_BTN_CARD_OFF}">
               ${selected ? d.btnCompareSelected : d.btnCompareAdd}
             </button>
           </div>
@@ -608,14 +606,13 @@
         const sales = salesFor(ev);
         const selected = state.compareIds.includes(ev.id);
         const url = officialLink(ev);
-        const imgSrc = ev.imageUrl || window.__evFallbackSvg(ev.segmentCode);
+        const imgSrc = ev.imageUrl || FALLBACK_SVGS[ev.segmentCode] || FALLBACK_SVGS.SUV;
         return `
           <tr class="hover:bg-slate-100/70 dark:hover:bg-slate-900/70 transition whitespace-nowrap">
             <th scope="row" class="py-2.5 px-3 sm:px-4 sticky left-0 bg-white/95 dark:bg-slate-950/95 z-10 font-sans text-left font-normal">
               <div class="flex items-center gap-2.5">
                 <span class="w-5 h-5 rounded bg-slate-100 dark:bg-slate-800 text-sky-600 dark:text-sky-400 font-mono text-[11px] font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
-                <img src="${imgSrc}" alt="${ev.name}" loading="lazy" decoding="async" referrerpolicy="no-referrer"
-                  onerror="this.onerror=null;this.src=window.__evFallbackSvg('${ev.segmentCode}')"
+                <img src="${imgSrc}" alt="${ev.name}" width="44" height="28" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-seg="${ev.segmentCode}"
                   class="w-11 h-7 rounded object-cover border border-slate-200 dark:border-slate-700 hidden sm:block shrink-0" />
                 <div>
                   <div class="font-bold text-slate-900 dark:text-white">${ev.name}</div>
@@ -637,8 +634,8 @@
             <td class="py-2.5 px-3 text-center font-sans">
               <div class="inline-flex items-center gap-1.5">
                 ${url ? `<a href="${url}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded text-[11px] font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 border border-slate-200 dark:border-slate-700">${d.officialSiteShort}</a>` : ""}
-                <button type="button" data-action="compare" data-id="${ev.id}" aria-pressed="${selected}"
-                  class="px-2 py-1 rounded text-[11px] font-semibold ${selected ? "bg-sky-500 text-white" : "bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700"}">
+                <button type="button" data-action="compare" data-context="table" data-id="${ev.id}" aria-pressed="${selected}"
+                  class="${selected ? COMPARE_BTN_TABLE_ON : COMPARE_BTN_TABLE_OFF}">
                   ${selected ? d.btnTableSelected : d.btnTableAdd}
                 </button>
               </div>
@@ -821,6 +818,30 @@
       .join("");
   }
 
+  // Surgical in-place UI update when toggling compare (avoids rebuilding all 48 cards)
+  function syncCompareUI(ids) {
+    const d = t();
+    for (const id of ids) {
+      const selected = state.compareIds.includes(id);
+      const card = document.querySelector(`[data-card-id="${id}"]`);
+      if (card) {
+        card.classList.remove(...(selected ? COMPARE_CARD_OFF : COMPARE_CARD_ON));
+        card.classList.add(...(selected ? COMPARE_CARD_ON : COMPARE_CARD_OFF));
+      }
+      document.querySelectorAll(`[data-action="compare"][data-id="${id}"][data-context]`).forEach(btn => {
+        btn.setAttribute("aria-pressed", String(selected));
+        if (btn.dataset.context === "card") {
+          btn.className = selected ? COMPARE_BTN_CARD_ON : COMPARE_BTN_CARD_OFF;
+          btn.textContent = selected ? d.btnCompareSelected : d.btnCompareAdd;
+        } else {
+          btn.className = selected ? COMPARE_BTN_TABLE_ON : COMPARE_BTN_TABLE_OFF;
+          btn.textContent = selected ? d.btnTableSelected : d.btnTableAdd;
+        }
+      });
+    }
+    renderCompareDock();
+  }
+
   function toggleCompare(id) {
     const idx = state.compareIds.indexOf(id);
     if (idx >= 0) {
@@ -831,7 +852,7 @@
     } else {
       state.compareIds.push(id);
     }
-    renderResults();
+    syncCompareUI([id]);
   }
 
   function openCompareModal() {
@@ -859,11 +880,10 @@
             <tr class="border-b border-slate-200 dark:border-slate-800">
               <th scope="col" class="py-3 px-3 sm:px-4 text-slate-500 dark:text-slate-400 w-36 sm:w-44">${r.metric}</th>
               ${models.map(m => {
-                const imgSrc = m.imageUrl || window.__evFallbackSvg(m.segmentCode);
+                const imgSrc = m.imageUrl || FALLBACK_SVGS[m.segmentCode] || FALLBACK_SVGS.SUV;
                 return `
                   <th scope="col" class="py-3 px-3 sm:px-4 min-w-[170px] sm:min-w-[190px] align-top">
-                    <img src="${imgSrc}" alt="${m.name}" loading="lazy" decoding="async" referrerpolicy="no-referrer"
-                      onerror="this.onerror=null;this.src=window.__evFallbackSvg('${m.segmentCode}')"
+                    <img src="${imgSrc}" alt="${m.name}" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-seg="${m.segmentCode}"
                       class="w-full h-24 sm:h-28 object-cover rounded-xl mb-2 border border-slate-200 dark:border-slate-800" />
                     <div class="text-xs text-slate-500 dark:text-slate-400 mb-0.5">${REGIONS[m.origin].flag} ${brandLabel(m)} · ${segmentLabel(m)}</div>
                     <div class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">${m.name}</div>
@@ -915,7 +935,6 @@
     const list = getFilteredEVs();
     $("resultCountWrapper").innerHTML = t().resultCountHtml(list.length);
     renderKPIs(list);
-    // Only the visible view is rendered.
     if (state.activeView === "cards") renderCards(list);
     else if (state.activeView === "table") renderTable(list);
     else renderCharts(list);
@@ -941,15 +960,9 @@
       if (code === "ALL") {
         state.selectedRegions.clear();
       } else {
-        if (state.selectedRegions.has(code)) {
-          state.selectedRegions.delete(code);
-        } else {
-          state.selectedRegions.add(code);
-        }
-        // If all 5 individual countries are selected, normalize back to ALL (empty Set)
-        if (state.selectedRegions.size === ALL_ORIGIN_CODES.length) {
-          state.selectedRegions.clear();
-        }
+        if (state.selectedRegions.has(code)) state.selectedRegions.delete(code);
+        else state.selectedRegions.add(code);
+        if (state.selectedRegions.size === ALL_ORIGIN_CODES.length) state.selectedRegions.clear();
       }
       state.selectedBrands.clear();
       renderFilters();
@@ -957,11 +970,8 @@
     },
     "region-preset": el => {
       if (el.dataset.preset === "NO_CN") {
-        if (isExcludeChinaPresetActive()) {
-          state.selectedRegions.clear();
-        } else {
-          state.selectedRegions = new Set(NON_CN_CODES);
-        }
+        if (isExcludeChinaPresetActive()) state.selectedRegions.clear();
+        else state.selectedRegions = new Set(NON_CN_CODES);
         state.selectedBrands.clear();
         renderFilters();
         renderResults();
@@ -1019,14 +1029,24 @@
     },
     compare: el => toggleCompare(el.dataset.id),
     "clear-compare": () => {
+      const prev = [...state.compareIds];
       state.compareIds = [];
-      renderResults();
+      syncCompareUI(prev);
     },
     "open-compare": openCompareModal,
     "close-compare": closeCompareModal
   };
 
   function initEvents() {
+    // Single capturing listener handles image load fallbacks without inline onerror
+    document.addEventListener("error", e => {
+      const img = e.target;
+      if (img && img.tagName === "IMG" && img.dataset.seg && !img.dataset.fb) {
+        img.dataset.fb = "1";
+        img.src = FALLBACK_SVGS[img.dataset.seg] || FALLBACK_SVGS.SUV;
+      }
+    }, true);
+
     document.addEventListener("click", e => {
       const el = e.target.closest("[data-action]");
       if (el && actions[el.dataset.action]) {
