@@ -172,14 +172,14 @@
   <!-- Main Content -->
   <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-4 sm:space-y-5 pb-28">
 
-    <!-- Unified Benchmark Bar (4-Column Single Strip) -->
-    <section aria-label="핵심 지표 요약" class="surface rounded-xl grid grid-cols-2 lg:grid-cols-4 divide-x divide-y lg:divide-y-0 divide-neutral-200/80 dark:divide-[#262b35] overflow-hidden" id="kpiSection"></section>
+    <!-- Unified Benchmark Bar (Mathematically Clean 1px Hairline Grid) -->
+    <section aria-label="핵심 지표 요약" class="rounded-xl border border-neutral-200/90 dark:border-[#262b35] bg-neutral-200/80 dark:bg-[#262b35] grid grid-cols-2 lg:grid-cols-4 gap-px overflow-hidden" id="kpiSection"></section>
 
-    <!-- Streamlined Filter & View Toolbar -->
-    <section aria-label="차량 필터 및 검색" class="surface rounded-xl p-3 sm:p-4 space-y-3">
+    <!-- Streamlined Filter & View Toolbar (Single-Row Swipe Rails on Mobile) -->
+    <section aria-label="차량 필터 및 검색" class="surface rounded-xl p-3 sm:p-4 space-y-2.5 sm:space-y-3">
       <!-- Row 1: Country Multi-Select + Search + Sort -->
       <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-2.5">
-        <div class="flex flex-wrap items-center gap-1.5" id="regionFilterGroup" role="group" aria-label="국가 다중 선택 필터"></div>
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar sm:flex-wrap sm:overflow-visible -mx-0.5 px-0.5" id="regionFilterGroup" role="group" aria-label="국가 다중 선택 필터"></div>
 
         <div class="grid grid-cols-1 sm:flex items-center gap-2 w-full xl:w-auto shrink-0">
           <div class="relative flex-1 sm:w-56">
@@ -191,21 +191,21 @@
               id="searchInput"
               aria-label="모델명, 브랜드 검색"
               placeholder="모델명, 브랜드 검색..."
-              class="w-full bg-neutral-50 dark:bg-[#0e1014] border border-neutral-200 dark:border-[#2a303c] rounded-lg pl-8 pr-3 py-1.5 text-xs text-neutral-900 dark:text-white placeholder-neutral-400 dark:placeholder-neutral-500 focus:outline-none focus:border-blue-600 dark:focus:border-blue-500"
+              class="w-full bg-neutral-50 dark:bg-[#0e1014] border border-neutral-200 dark:border-[#2a303c] rounded-lg pl-8 pr-3 py-2 sm:py-1.5 text-xs text-neutral-900 dark:text-white placeholder-neutral-400 dark:placeholder-neutral-500 focus:outline-none focus:border-blue-600 dark:focus:border-blue-500"
             />
           </div>
 
-          <select id="sortSelect" aria-label="정렬 기준" class="w-full sm:w-auto bg-neutral-50 dark:bg-[#0e1014] border border-neutral-200 dark:border-[#2a303c] rounded-lg px-2.5 py-1.5 text-xs font-medium text-neutral-800 dark:text-neutral-200 focus:outline-none focus:border-blue-600 dark:focus:border-blue-500 cursor-pointer"></select>
+          <select id="sortSelect" aria-label="정렬 기준" class="w-full sm:w-auto bg-neutral-50 dark:bg-[#0e1014] border border-neutral-200 dark:border-[#2a303c] rounded-lg px-2.5 py-2 sm:py-1.5 text-xs font-medium text-neutral-800 dark:text-neutral-200 focus:outline-none focus:border-blue-600 dark:focus:border-blue-500 cursor-pointer"></select>
         </div>
       </div>
 
-      <!-- Row 2: Brand Filter Chips -->
-      <div class="pt-2.5 border-t border-neutral-100 dark:border-[#222730] flex flex-wrap items-center gap-1.5" id="brandFilterGroup"></div>
+      <!-- Row 2: Brand Filter Chips (Horizontal Swipe Rail on Mobile, Wrap on Desktop) -->
+      <div class="pt-2 border-t border-neutral-100 dark:border-[#222730] flex items-center gap-1.5 overflow-x-auto no-scrollbar sm:flex-wrap sm:overflow-visible -mx-0.5 px-0.5" id="brandFilterGroup"></div>
 
       <!-- Row 3: Specs + Reset + Count + Segmented View Switcher -->
-      <div class="pt-2.5 border-t border-neutral-100 dark:border-[#222730] flex flex-col md:flex-row md:items-center justify-between gap-2.5">
-        <div class="flex flex-wrap items-center gap-1.5">
-          <select id="segmentFilter" aria-label="차종 필터" class="bg-white dark:bg-[#161920] border border-neutral-200 dark:border-[#2a303c] rounded-md px-2.5 py-1 text-xs font-medium text-neutral-700 dark:text-neutral-300 focus:outline-none cursor-pointer"></select>
+      <div class="pt-2 border-t border-neutral-100 dark:border-[#222730] flex flex-col md:flex-row md:items-center justify-between gap-2.5">
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar sm:flex-wrap sm:overflow-visible -mx-0.5 px-0.5">
+          <select id="segmentFilter" aria-label="차종 필터" class="shrink-0 bg-white dark:bg-[#161920] border border-neutral-200 dark:border-[#2a303c] rounded-md px-2.5 py-1 min-h-[30px] text-xs font-medium text-neutral-700 dark:text-neutral-300 focus:outline-none cursor-pointer"></select>
 
           <button id="filterNewOnly" type="button" data-action="quick" data-key="new" aria-pressed="false" class="quick-toggle">
             2026 신차
@@ -216,7 +216,7 @@
           <button id="filterBestOnly" type="button" data-action="quick" data-key="best" aria-pressed="false" class="quick-toggle">
             베스트셀러
           </button>
-          <button id="resetFiltersBtn" type="button" data-action="reset" class="px-2 py-1 rounded-md text-xs text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white transition-colors">
+          <button id="resetFiltersBtn" type="button" data-action="reset" class="shrink-0 px-2 py-1 min-h-[30px] rounded-md text-xs text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white transition-colors">
             초기화
           </button>
         </div>
@@ -239,8 +239,11 @@
       </div>
     </section>
 
-    <!-- VIEW 1: Vehicle Cards Grid -->
-    <section id="view-cards" aria-label="전기차 비교 카드 목록" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5"></section>
+    <!-- VIEW 1: Vehicle Cards Grid (Progressive Auto-Load for Mobile Speed) -->
+    <section id="view-cards" aria-label="전기차 비교 카드 목록" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5 sm:gap-5"></section>
+    <div id="cardsSentinel" class="hidden py-2 text-center">
+      <button id="loadMoreBtn" type="button" data-action="load-more" class="control-btn px-4 py-2"></button>
+    </div>
 
     <!-- VIEW 2: Comprehensive Table View -->
     <section id="view-table" aria-label="전기차 전체 비교표" class="hidden">
@@ -336,14 +339,14 @@
 
   </main>
 
-  <!-- Floating Comparison Tray -->
+  <!-- Floating Comparison Tray (iOS Safe-Area Padding) -->
   <div id="compareDock" class="fixed bottom-0 inset-x-0 z-40 transform translate-y-full transition-transform duration-200">
-    <div class="max-w-5xl mx-auto px-3 sm:px-4 pb-3 sm:pb-4">
+    <div class="max-w-5xl mx-auto px-3 sm:px-4 safe-pb sm:pb-4">
       <div class="bg-white/95 dark:bg-[#161920]/95 backdrop-blur-md border border-neutral-300 dark:border-[#343b49] rounded-xl p-2.5 sm:p-3 shadow-lg flex flex-col sm:flex-row items-center justify-between gap-2.5">
         <div class="flex items-center gap-1.5 sm:gap-2 w-full sm:w-auto overflow-x-auto no-scrollbar" id="compareSlotList"></div>
         <div class="flex items-center gap-2 shrink-0 w-full sm:w-auto justify-end">
           <button id="clearCompareBtn" type="button" data-action="clear-compare" class="control-btn py-1.5"></button>
-          <button id="openCompareModalBtn" type="button" data-action="open-compare" class="flex-1 sm:flex-initial px-4 py-1.5 rounded-lg text-xs font-semibold bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-white dark:hover:bg-neutral-200 dark:text-neutral-950 transition-colors text-center">
+          <button id="openCompareModalBtn" type="button" data-action="open-compare" class="flex-1 sm:flex-initial px-4 py-1.5 min-h-[34px] rounded-lg text-xs font-semibold bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-white dark:hover:bg-neutral-200 dark:text-neutral-950 transition-colors text-center">
             <span id="openCompareBtnText"></span> (<span id="compareCountBadge">0</span>/4)
           </button>
         </div>
@@ -353,7 +356,7 @@
 
   <!-- Head-to-Head Comparison Modal -->
   <div id="compareModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-6 bg-black/55 backdrop-blur-sm">
-    <div class="bg-white dark:bg-[#161920] border border-neutral-200 dark:border-[#2a303c] rounded-2xl max-w-6xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+    <div class="bg-white dark:bg-[#161920] border border-neutral-200 dark:border-[#2a303c] rounded-2xl max-w-6xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden overscroll-contain">
       <div class="px-4 sm:px-6 py-3.5 border-b border-neutral-200 dark:border-[#262b35] flex items-center justify-between gap-2">
         <div class="min-w-0">
           <h2 id="modalTitle" class="text-base sm:text-lg font-bold text-neutral-950 dark:text-white truncate"></h2>

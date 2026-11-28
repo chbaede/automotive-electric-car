@@ -13,6 +13,7 @@
   const PREFS_KEY = "evhub:prefs";
   const MAX_COMPARE = 4;
   const NEW_LAUNCH_YEAR = 2026;
+  const CARD_BATCH = 12;
   const PERIOD_ORDER = [
     "2026 Q3", "2026 Q2", "2026 Q1",
     "2025 YEAR", "2025 Q4", "2025 Q3", "2025 Q2", "2025 Q1",
@@ -88,13 +89,16 @@
     onlyBestSeller: false,
     currencyMode: CURRENCY_ORDER.includes(prefs.currencyMode) ? prefs.currencyMode : "local",
     activeView: "cards",
-    compareIds: ["bmw-ix3-neue-klasse", "mercedes-glc-eq", "tesla-model-y-juniper", "hyundai-ioniq-9"]
+    compareIds: ["mercedes-glc-eq", "mercedes-cla-ev", "bmw-ix3-neue-klasse", "tesla-model-y-juniper"]
   };
 
   const charts = {};
   const periodSalesCache = new Map();
   let chartJsPromise = null;
   let staticKoAbout = null;
+  let currentCardList = [];
+  let renderedCardCount = 0;
+  let sentinelObserver = null;
 
   // ---------------------------------------------------------------- helpers
   function loadPrefs() {
@@ -153,17 +157,21 @@
     return (a, b) => (a.prices[market] ?? Infinity) - (b.prices[market] ?? Infinity);
   }
 
+  // On any tie under the active sort condition, prioritize Mercedes-Benz first
+  const benzFirst = (a, b) => Number(b.brand === "Mercedes-Benz") - Number(a.brand === "Mercedes-Benz");
+  const withTieBreak = primary => (a, b) => primary(a, b) || benzFirst(a, b) || salesFor(b) - salesFor(a);
+
   const SORTERS = {
-    "year-desc": (a, b) => b.releaseYear - a.releaseYear || salesFor(b) - salesFor(a),
-    "sales-desc": (a, b) => salesFor(b) - salesFor(a),
-    "range-desc": (a, b) => b.specs.rangeKm - a.specs.rangeKm,
-    "power-desc": (a, b) => b.specs.powerHp - a.specs.powerHp,
-    "accel-asc": (a, b) => a.specs.zeroToHundred - b.specs.zeroToHundred,
-    "charge-asc": (a, b) => a.specs.chargeTimeMin - b.specs.chargeTimeMin,
-    "price-kr-asc": byPrice("kr"),
-    "price-us-asc": byPrice("us"),
-    "price-cn-asc": byPrice("cn"),
-    "price-eu-asc": byPrice("eu")
+    "year-desc": withTieBreak((a, b) => b.releaseYear - a.releaseYear),
+    "sales-desc": withTieBreak((a, b) => salesFor(b) - salesFor(a)),
+    "range-desc": withTieBreak((a, b) => b.specs.rangeKm - a.specs.rangeKm),
+    "power-desc": withTieBreak((a, b) => b.specs.powerHp - a.specs.powerHp),
+    "accel-asc": withTieBreak((a, b) => a.specs.zeroToHundred - b.specs.zeroToHundred),
+    "charge-asc": withTieBreak((a, b) => a.specs.chargeTimeMin - b.specs.chargeTimeMin),
+    "price-kr-asc": withTieBreak(byPrice("kr")),
+    "price-us-asc": withTieBreak(byPrice("us")),
+    "price-cn-asc": withTieBreak(byPrice("cn")),
+    "price-eu-asc": withTieBreak(byPrice("eu"))
   };
 
   function qoqChange(ev, period = state.period) {
@@ -325,6 +333,7 @@
       btn.setAttribute("aria-selected", String(active));
     });
     ["cards", "table", "charts"].forEach(v => $(`view-${v}`).classList.toggle("hidden", v !== state.activeView));
+    if (state.activeView !== "cards") $("cardsSentinel").classList.add("hidden");
   }
 
   // ---------------------------------------------------------------- filters
@@ -412,10 +421,10 @@
 
     $("kpiSection").innerHTML = items
       .map(c => `
-        <div class="px-3.5 py-3 sm:px-4 sm:py-3.5">
+        <div class="bg-white dark:bg-[#161920] px-3 py-2.5 sm:px-4 sm:py-3.5">
           <div class="text-[11px] text-neutral-500 dark:text-neutral-400 truncate">${c.title}</div>
-          <div class="mt-0.5 text-sm font-semibold text-neutral-950 dark:text-white truncate">${brandLabel(c.ev)} ${c.ev.name}</div>
-          <div class="mt-0.5 text-xs font-medium text-blue-600 dark:text-blue-400 tabular-nums truncate">${c.val}</div>
+          <div class="mt-0.5 text-xs sm:text-sm font-semibold text-neutral-950 dark:text-white truncate">${brandLabel(c.ev)} ${c.ev.name}</div>
+          <div class="mt-0.5 text-[11px] sm:text-xs font-medium text-blue-600 dark:text-blue-400 tabular-nums truncate">${c.val}</div>
         </div>`)
       .join("");
   }
@@ -568,14 +577,43 @@
       </article>`;
   }
 
+  function updateCardsSentinel() {
+    const sentinel = $("cardsSentinel");
+    const remaining = currentCardList.length - renderedCardCount;
+    if (state.activeView === "cards" && remaining > 0) {
+      $("loadMoreBtn").textContent = t().loadMoreBtn(remaining);
+      sentinel.classList.remove("hidden");
+    } else {
+      sentinel.classList.add("hidden");
+    }
+  }
+
+  function appendNextCardBatch() {
+    if (renderedCardCount >= currentCardList.length) return;
+    const nextEnd = Math.min(renderedCardCount + CARD_BATCH, currentCardList.length);
+    const html = currentCardList
+      .slice(renderedCardCount, nextEnd)
+      .map((ev, offset) => cardHtml(ev, renderedCardCount + offset))
+      .join("");
+    $("view-cards").insertAdjacentHTML("beforeend", html);
+    renderedCardCount = nextEnd;
+    updateCardsSentinel();
+  }
+
   function renderCards(list) {
     const d = t();
-    $("view-cards").innerHTML = list.length
-      ? list.map(cardHtml).join("")
-      : `<div class="col-span-full surface rounded-xl p-12 text-center">
+    currentCardList = list;
+    renderedCardCount = 0;
+    if (!list.length) {
+      $("view-cards").innerHTML = `<div class="col-span-full surface rounded-xl p-12 text-center">
            <h3 class="text-sm font-semibold text-neutral-900 dark:text-white">${d.emptyTitle}</h3>
            <p class="text-xs text-neutral-500 dark:text-neutral-400 mt-1">${d.emptySub}</p>
          </div>`;
+      updateCardsSentinel();
+      return;
+    }
+    $("view-cards").innerHTML = "";
+    appendNextCardBatch();
   }
 
   // ---------------------------------------------------------------- table view
@@ -588,7 +626,7 @@
     $("tableHeadRow").innerHTML = headers
       .map((h, i) => {
         const cls =
-          i === 0 ? "px-3 sm:px-4 sticky left-0 bg-neutral-50 dark:bg-[#11141a] z-10"
+          i === 0 ? "px-3 sm:px-4 sticky left-0 bg-neutral-50 dark:bg-[#11141a] z-10 sticky-col-shadow"
           : i === 1 ? "px-3"
           : i === 2 ? "px-3 text-center"
           : i === 3 ? "px-3 text-right text-neutral-900 dark:text-white"
@@ -607,17 +645,17 @@
         const imgSrc = ev.imageUrl || FALLBACK_SVGS[ev.segmentCode] || FALLBACK_SVGS.SUV;
         return `
           <tr class="hover:bg-neutral-50 dark:hover:bg-[#1b2029] transition-colors whitespace-nowrap">
-            <th scope="row" class="py-2.5 px-3 sm:px-4 sticky left-0 bg-white dark:bg-[#161920] z-10 text-left font-normal">
-              <div class="flex items-center gap-2.5">
-                <span class="w-5 text-center text-[11px] font-medium text-neutral-400 shrink-0">${idx + 1}</span>
+            <th scope="row" class="py-2.5 px-3 sm:px-4 sticky left-0 bg-white dark:bg-[#161920] z-10 text-left font-normal sticky-col-shadow max-w-[165px] sm:max-w-none">
+              <div class="flex items-center gap-2">
+                <span class="w-4 text-center text-[11px] font-medium text-neutral-400 shrink-0">${idx + 1}</span>
                 <img src="${imgSrc}" alt="${ev.name}" width="48" height="30" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-seg="${ev.segmentCode}"
                   class="w-12 h-7 rounded object-cover border border-neutral-200 dark:border-[#262b35] hidden sm:block shrink-0" />
-                <div>
+                <div class="min-w-0">
                   <div class="font-semibold text-neutral-950 dark:text-white flex items-center gap-1.5">
-                    <span>${ev.name}</span>
-                    ${isNewModel(ev) ? `<span class="px-1.5 py-0.5 rounded bg-blue-600 text-white text-[9px] font-semibold">NEW</span>` : ""}
+                    <span class="truncate">${ev.name}</span>
+                    ${isNewModel(ev) ? `<span class="px-1 py-0.5 rounded bg-blue-600 text-white text-[9px] font-semibold shrink-0">NEW</span>` : ""}
                   </div>
-                  <div class="text-[11px] text-neutral-500 dark:text-neutral-400">${subName(ev)}</div>
+                  <div class="text-[11px] text-neutral-500 dark:text-neutral-400 truncate">${subName(ev)}</div>
                 </div>
               </div>
             </th>
@@ -866,7 +904,7 @@
     }
 
     const bestOf = (fn, pick) => pick(...models.map(fn));
-    const rowLabel = text => `<th scope="row" class="py-2.5 px-3 sm:px-4 font-normal text-left text-neutral-500 dark:text-neutral-400">${text}</th>`;
+    const rowLabel = text => `<th scope="row" class="py-2.5 px-3 sm:px-4 font-normal text-left text-neutral-500 dark:text-neutral-400 sticky left-0 bg-white dark:bg-[#161920] z-10 sticky-col-shadow">${text}</th>`;
     const row = (label, cellFn) => `<tr>${rowLabel(label)}${models.map(m => `<td class="py-2.5 px-3 sm:px-4 text-neutral-900 dark:text-neutral-100">${cellFn(m)}</td>`).join("")}</tr>`;
     const winRow = (label, valueFn, pick, renderFn) => {
       const best = bestOf(valueFn, pick);
@@ -882,7 +920,7 @@
         <table class="w-full text-left border-collapse text-xs">
           <thead>
             <tr class="border-b border-neutral-200 dark:border-[#262b35]">
-              <th scope="col" class="py-3 px-3 sm:px-4 text-neutral-400 font-medium w-36 sm:w-44">${r.metric}</th>
+              <th scope="col" class="py-3 px-3 sm:px-4 text-neutral-400 font-medium w-28 sm:w-44 sticky left-0 bg-white dark:bg-[#161920] z-10 sticky-col-shadow">${r.metric}</th>
               ${models.map(m => {
                 const imgSrc = m.imageUrl || FALLBACK_SVGS[m.segmentCode] || FALLBACK_SVGS.SUV;
                 return `
@@ -1034,6 +1072,7 @@
       if (state.activeView === "charts") renderResults();
     },
     compare: el => toggleCompare(el.dataset.id),
+    "load-more": appendNextCardBatch,
     "clear-compare": () => {
       const prev = [...state.compareIds];
       state.compareIds = [];
@@ -1044,6 +1083,15 @@
   };
 
   function initEvents() {
+    if ("IntersectionObserver" in window) {
+      sentinelObserver = new IntersectionObserver(
+        entries => {
+          if (entries[0]?.isIntersecting) appendNextCardBatch();
+        },
+        { rootMargin: "600px 0px" }
+      );
+      sentinelObserver.observe($("cardsSentinel"));
+    }
     document.addEventListener("error", e => {
       const img = e.target;
       if (img && img.tagName === "IMG" && img.dataset.seg && !img.dataset.fb) {
