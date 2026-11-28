@@ -487,9 +487,10 @@
               </div>
             </div>
 
-            <div class="absolute bottom-2.5 inset-x-3 flex items-center gap-1.5">
+            <div class="absolute bottom-2.5 inset-x-3 flex items-center gap-1.5 flex-wrap">
               <span class="text-[11px] text-slate-100 bg-slate-950/75 px-2 py-0.5 rounded-md border border-white/15">${segmentLabel(ev)}</span>
-              <span class="text-[11px] text-slate-200 font-mono bg-slate-950/65 px-1.5 py-0.5 rounded">${ev.releaseYear}${d.modelYearSuffix}</span>
+              <span class="text-[11px] text-sky-200 font-mono bg-slate-950/75 px-2 py-0.5 rounded-md border border-white/15">${d.launchBadge(ev.releaseYear)}</span>
+              ${ev.specs.lengthMm ? `<span class="text-[11px] text-slate-200 font-mono bg-slate-950/65 px-1.5 py-0.5 rounded-md">${d.lengthBadge(ev.specs.lengthMm)}</span>` : ""}
             </div>
           </div>
 
@@ -530,7 +531,7 @@
               <div>
                 <div class="flex justify-between gap-2 text-[11px] mb-0.5">
                   <span class="text-slate-500 dark:text-slate-400">${d.specRangeBattery}</span>
-                  <span class="font-mono text-slate-900 dark:text-white font-semibold">${ev.specs.rangeKm} km <span class="text-[10px] text-emerald-600 dark:text-emerald-400 font-normal">[${ev.rangeCycle}]</span> <span class="text-slate-500 dark:text-slate-400 font-normal">· ${ev.specs.batteryKwh} kWh</span></span>
+                  <span class="font-mono text-slate-900 dark:text-white font-semibold">${ev.specs.rangeKm} km <span class="text-[10px] text-emerald-600 dark:text-emerald-400 font-normal">[${ev.rangeCycle}]</span> <span class="text-slate-500 dark:text-slate-400 font-normal">· ${ev.specs.batteryKwh} kWh${ev.specs.batteryType ? ` (${ev.specs.batteryType})` : ""}</span></span>
                 </div>
                 <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full" style="width:${rangePct}%"></div></div>
               </div>
@@ -542,7 +543,7 @@
                 <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-sky-500 to-indigo-400 rounded-full" style="width:${powerPct}%"></div></div>
               </div>
               <div class="flex items-center justify-between pt-1 text-[11px] text-slate-600 dark:text-slate-300 border-t border-slate-200 dark:border-slate-800/60">
-                <span>${d.specFastCharge}</span>
+                <span class="flex items-center gap-1.5">${d.specFastCharge}${ev.specs.v2l ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">V2L</span>` : ""}</span>
                 <span class="font-mono text-amber-600 dark:text-amber-300 font-semibold">${ev.specs.chargeTimeMin} min (max ${ev.specs.chargingKw} kW)</span>
               </div>
             </div>
@@ -585,7 +586,7 @@
   function renderTable(list) {
     const d = t();
     const headers = [...d.tableHeaders];
-    headers[2] = `${periodLabel()} ${headers[2]}`;
+    headers[3] = `${periodLabel()} ${headers[3]}`;
     const last = headers.length - 1;
 
     $("tableHeadRow").innerHTML = headers
@@ -593,7 +594,8 @@
         const cls =
           i === 0 ? "px-3 sm:px-4 sticky left-0 bg-slate-100 dark:bg-slate-900 z-10"
           : i === 1 ? "px-3"
-          : i === 2 ? "px-3 text-right text-sky-600 dark:text-sky-400"
+          : i === 2 ? "px-3 text-center"
+          : i === 3 ? "px-3 text-right text-sky-600 dark:text-sky-400"
           : i === last ? "px-3 text-center"
           : "px-3 text-right";
         return `<th scope="col" class="py-3.5 ${cls}">${h}</th>`;
@@ -621,12 +623,13 @@
               </div>
             </th>
             <td class="py-2.5 px-3 font-sans"><span class="px-2 py-0.5 rounded text-[11px] border ${origin.badgeClass}">${origin.flag} ${brandLabel(ev)}</span></td>
+            <td class="py-2.5 px-3 text-center text-slate-600 dark:text-slate-300">${ev.releaseYear}</td>
             <td class="py-2.5 px-3 text-right font-bold text-sky-600 dark:text-sky-300">${sales > 0 ? `${fmt(sales)}${d.unitsSuffix}` : "-"}</td>
             <td class="py-2.5 px-3 text-right">${formatPrice(ev.prices.us, "us")}</td>
             <td class="py-2.5 px-3 text-right text-rose-600 dark:text-rose-300">${formatPrice(ev.prices.cn, "cn")}</td>
             <td class="py-2.5 px-3 text-right text-emerald-700 dark:text-emerald-300 font-semibold">${formatPrice(ev.prices.kr, "kr")}</td>
             <td class="py-2.5 px-3 text-right">${formatPrice(ev.prices.eu, "eu")}</td>
-            <td class="py-2.5 px-3 text-right">${ev.specs.batteryKwh} kWh</td>
+            <td class="py-2.5 px-3 text-right">${ev.specs.batteryKwh} kWh <span class="text-[10px] text-slate-400">${ev.specs.batteryType || ""}</span></td>
             <td class="py-2.5 px-3 text-right font-semibold text-slate-900 dark:text-white">${ev.specs.rangeKm} km <span class="text-[10px] text-slate-400">(${ev.rangeCycle})</span></td>
             <td class="py-2.5 px-3 text-right">${ev.specs.powerHp} hp</td>
             <td class="py-2.5 px-3 text-right">${ev.specs.zeroToHundred}s</td>
@@ -893,18 +896,20 @@
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-200 dark:divide-slate-800/70 font-mono text-xs">
+            ${row(r.launchYear, m => `<strong class="text-slate-900 dark:text-white">${m.releaseYear}</strong>`)}
             ${winRow(r.sales(periodLabel()), m => salesFor(m), Math.max, m => `<strong>${fmt(salesFor(m))}${d.unitsSuffix}</strong>`)}
             ${row(r.krPrice, m => `<span class="text-emerald-700 dark:text-emerald-300 font-semibold">${formatPrice(m.prices.kr, "kr")}</span>`)}
             ${row(r.usPrice, m => formatPrice(m.prices.us, "us"))}
             ${row(r.cnPrice, m => `<span class="text-rose-600 dark:text-rose-300">${formatPrice(m.prices.cn, "cn")}</span>`)}
             ${row(r.euPrice, m => formatPrice(m.prices.eu, "eu"))}
             ${winRow(r.range, m => m.specs.rangeKm, Math.max, m => `<strong>${m.specs.rangeKm} km</strong> <span class="text-[10px] text-slate-400">[${m.rangeCycle}]</span>`)}
-            ${winRow(r.battery, m => m.specs.batteryKwh, Math.max, m => `${m.specs.batteryKwh} kWh`)}
+            ${winRow(r.battery, m => m.specs.batteryKwh, Math.max, m => `${m.specs.batteryKwh} kWh <span class="text-[10px] text-slate-400">(${m.specs.batteryType || "-"})</span>`)}
             ${winRow(r.power, m => m.specs.powerHp, Math.max, m => `<strong>${m.specs.powerHp} hp</strong>`)}
             ${winRow(r.accel, m => m.specs.zeroToHundred, Math.min, m => `<strong>${m.specs.zeroToHundred}s</strong>`)}
             ${winRow(r.charge, m => m.specs.chargeTimeMin, Math.min, m => `<span class="text-amber-600 dark:text-amber-300 font-semibold">${m.specs.chargeTimeMin} min (${m.specs.chargingKw} kW / ${m.specs.architectureV}V)</span>`)}
             ${row(r.driveSpeed, m => `${m.specs.drivetrain} · ${m.specs.topSpeedKmh} km/h`)}
-            ${row(r.weight, m => `${fmt(m.specs.weightKg)} kg`)}
+            ${row(r.lengthWeight, m => `${m.specs.lengthMm ? `${fmt(m.specs.lengthMm)} mm` : "-"} · ${fmt(m.specs.weightKg)} kg`)}
+            ${row(r.v2l, m => m.specs.v2l ? `<span class="font-sans font-semibold text-emerald-600 dark:text-emerald-400">${d.v2lYes}</span>` : `<span class="font-sans text-slate-400">${d.v2lNo}</span>`)}
             ${row(r.officialSite, m => {
               const u = officialLink(m);
               return u ? `<a href="${u}" target="_blank" rel="noopener noreferrer" class="font-sans text-xs font-semibold text-sky-600 dark:text-sky-400 hover:underline">${d.officialSiteBtn}</a>` : "-";
