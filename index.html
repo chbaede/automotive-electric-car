@@ -1,49 +1,49 @@
 <!DOCTYPE html>
-<html lang="ko" class="dark">
+<html lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  
+
   <!-- Primary SEO Meta Tags -->
   <meta name="google-site-verification" content="2VmKKN5VGVIL9P-KiYywyJoeJQiKVCxEhRM4japgnzE" />
-  <title>전기차 비교 2026 | 글로벌 48종 순수전기차 가격·주행거리·판매량 순위 - EV Global Hub</title>
-  <meta name="description" content="테슬라 모델 Y, 아이오닉 9·6, 기아 EV3·EV5, 제네시스 GV60, 폭스바겐 ID.4·ID.5·ID.7, BMW iX3·i5, 벤츠 CLA, 포르쉐 마칸·타이칸, BYD, 샤오미 YU7, 토요타 bZ4X, 렉서스 RZ 등 48종 순수전기차(BEV)의 4개국 가격, 제원, 공식 홈페이지, 분기별 판매량을 비교하세요." />
+  <title>전기차 비교 2026 | 글로벌 48종 순수전기차 가격·주행거리·판매량 - EV Global Hub</title>
+  <meta name="description" content="테슬라 모델 Y, 아이오닉 9·6, 기아 EV3·EV5, 제네시스 GV60, 폭스바겐 ID.4·ID.5·ID.7, BMW iX3·i5, 벤츠 CLA·GLC EQ, 포르쉐 마칸·타이칸, BYD, 샤오미 YU7, 토요타 bZ4X 등 48종 순수전기차(BEV)의 4개국 가격, 제원, 출시 연도, 분기별 판매량을 비교하세요." />
   <meta name="keywords" content="전기차 비교, 전기차 판매량 순위, 글로벌 전기차, 테슬라 모델Y 주니퍼, 아이오닉9, 아이오닉6, 기아 EV3, EV4, EV5, 제네시스 GV60, 폭스바겐 ID4, ID5, ID7, BMW iX3, BMW i5, 벤츠 전기 CLA, GLC EQ, GLE EQ, 포르쉐 타이칸, 마칸 일렉트릭, BYD 아토3, 씨라이언7, 샤오미 YU7, 토요타 bZ4X, 렉서스 RZ, EV comparison" />
   <meta name="author" content="Changhyeok Bae" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-  <meta name="theme-color" content="#020617" />
+  <meta name="theme-color" content="#f5f6f8" />
 
-  <!-- Early Theme Initialization (Prevents Flash of Unstyled Theme) -->
+  <!-- Early Theme Initialization (Default: clean Light mode; respects saved Night mode) -->
   <script>
     try {
       const p = JSON.parse(localStorage.getItem("evhub:prefs"));
-      if (p && p.theme === "light") document.documentElement.classList.remove("dark");
+      if (p && p.theme === "dark") document.documentElement.classList.add("dark");
     } catch (e) {}
   </script>
 
-  <!-- Canonical & Multilingual Hreflang (Distinct URLs for KO & EN) -->
+  <!-- Canonical & Multilingual Hreflang -->
   <link rel="canonical" href="https://electric.yocto.co.kr/" />
   <link rel="alternate" hreflang="ko" href="https://electric.yocto.co.kr/" />
   <link rel="alternate" hreflang="en" href="https://electric.yocto.co.kr/?lang=en" />
   <link rel="alternate" hreflang="x-default" href="https://electric.yocto.co.kr/" />
 
-  <!-- Open Graph / Facebook / KakaoTalk -->
+  <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://electric.yocto.co.kr/" />
   <meta property="og:site_name" content="EV Global Hub" />
   <meta property="og:locale" content="ko_KR" />
   <meta property="og:locale:alternate" content="en_US" />
-  <meta property="og:title" content="전기차 비교 2026 | 글로벌 48종 순수전기차(BEV) 4개국 가격·성능·판매량 순위" />
-  <meta property="og:description" content="한국·독일·미국·중국·일본 48종 순수전기차의 실차 사진, 공식 홈페이지, 4개국 출시가, 인증 주행거리, 2024~2026 분기별 판매량을 원하는 국가 조합(중국 제외 등)으로 비교하세요." />
+  <meta property="og:title" content="전기차 비교 2026 | 글로벌 48종 순수전기차(BEV) 4개국 가격·성능·판매량" />
+  <meta property="og:description" content="한국·독일·미국·중국·일본 48종 순수전기차의 출시 연도, 실차 사진, 4개국 출시가, 인증 주행거리, 2024~2026 분기별 판매량을 비교하세요." />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content="https://electric.yocto.co.kr/" />
-  <meta name="twitter:title" content="전기차 비교 2026 | 글로벌 48종 순수전기차(BEV) 가격·성능·판매량 순위" />
-  <meta name="twitter:description" content="전 세계 베스트셀링 & 최신 순수전기차 48종의 4개국 가격·제원·공식 홈페이지·분기별 판매량 대시보드" />
+  <meta name="twitter:title" content="전기차 비교 2026 | 글로벌 48종 순수전기차(BEV) 가격·성능·판매량" />
+  <meta name="twitter:description" content="전 세계 베스트셀링 & 최신 순수전기차 48종의 4개국 가격·제원·공식 홈페이지·분기별 판매량 비교" />
 
-  <!-- Inline SVG Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230284c7'/><text y='.9em' x='50%' text-anchor='middle' font-size='72'>⚡</text></svg>" />
+  <!-- Minimal Geometric Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23111317'/><path d='M17.5 5L8.5 18h6.5l-1 9 9.5-13H17l.5-9z' fill='%23ffffff'/></svg>" />
 
   <!-- Performance Preconnects -->
   <link rel="preconnect" href="https://upload.wikimedia.org" crossorigin />
@@ -60,7 +60,7 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6854824605420161"
      crossorigin="anonymous"></script>
 
-  <!-- JSON-LD Structured Data for Google Search (WebApplication + Dataset + FAQPage) -->
+  <!-- JSON-LD Structured Data (WebApplication + Dataset + FAQPage) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -72,8 +72,8 @@
         "applicationCategory": "AutomotiveApplication",
         "operatingSystem": "Web",
         "inLanguage": ["ko", "en"],
-        "dateModified": "2026-11-27",
-        "description": "Global Pure Battery Electric Vehicle (BEV) comparison dashboard featuring 48 models with 4-region pricing (USA, China, South Korea, Europe), vehicle photos, official manufacturer links, verified specifications, and 2024–2026 quarterly sales rankings.",
+        "dateModified": "2026-11-28",
+        "description": "Global Pure Battery Electric Vehicle (BEV) comparison index featuring 48 models with 4-region pricing (USA, China, South Korea, Europe), launch years, vehicle photos, official manufacturer links, verified specifications, and 2024–2026 quarterly sales.",
         "author": {
           "@type": "Person",
           "name": "Changhyeok Bae"
@@ -84,7 +84,7 @@
         "name": "Global Pure BEV Pricing, Specifications & Quarterly Sales Dataset (2024–2026)",
         "description": "Verified dataset of 48 global best-selling and latest pure battery electric vehicles across South Korea, Germany, USA, China, and Japan.",
         "url": "https://electric.yocto.co.kr/",
-        "dateModified": "2026-11-27",
+        "dateModified": "2026-11-28",
         "keywords": ["Electric Vehicles", "BEV", "EV Sales", "EV Price Comparison", "WLTP", "EPA"],
         "creator": {
           "@type": "Person",
@@ -124,200 +124,172 @@
   }
   </script>
 </head>
-<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen selection:bg-sky-500 selection:text-white antialiased transition-colors duration-200 overflow-x-hidden">
+<body class="min-h-screen antialiased selection:bg-blue-600 selection:text-white overflow-x-hidden">
 
-  <!-- Top Sticky Header (Mobile & Desktop Responsive) -->
-  <header class="sticky top-0 z-30 border-b border-slate-200 dark:border-slate-800/80 bg-white/85 dark:bg-slate-950/85 backdrop-blur-xl transition-colors">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-0 sm:h-16 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-3">
-      <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
-        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-sky-500/20 font-bold text-base sm:text-lg text-white shrink-0" aria-hidden="true">
-          ⚡
-        </div>
-        <div class="min-w-0">
-          <div class="flex items-center gap-2">
-            <span class="text-base sm:text-xl font-bold tracking-tight bg-gradient-to-r from-slate-900 via-slate-800 to-sky-600 dark:from-white dark:via-slate-100 dark:to-sky-400 bg-clip-text text-transparent truncate">
-              EV Global Hub
-            </span>
-            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
-              100% Pure BEV · 48 Models
-            </span>
-          </div>
-          <h1 id="heroTitle" class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 hidden sm:block font-normal truncate">
-            글로벌 전기차 가격 · 성능 · 판매량 비교
-          </h1>
-          <p id="heroSub" class="sr-only">
-            한국·독일·미국·중국·일본 48종 순수전기차(BEV)의 4개국 출시가, 실차 사진, 공식 홈페이지, 2024~2026 분기별 판매량
-          </p>
-        </div>
+  <!-- Sticky Navigation Header -->
+  <header class="sticky top-0 z-30 border-b border-neutral-200/90 dark:border-[#262b35] bg-white/90 dark:bg-[#11141a]/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-0 sm:h-14 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-4">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <a href="./" class="flex items-center gap-2 text-neutral-950 dark:text-white shrink-0">
+          <svg class="w-5 h-5 text-blue-600 dark:text-blue-400" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M13 2L4.5 13.5h6L9.5 22l9-12h-6L13 2z"/>
+          </svg>
+          <span class="text-base font-bold tracking-tight">EV Global Hub</span>
+        </a>
+        <span class="hidden md:inline text-neutral-300 dark:text-neutral-700" aria-hidden="true">/</span>
+        <h1 id="heroTitle" class="text-xs text-neutral-500 dark:text-neutral-400 hidden md:block font-normal truncate">
+          글로벌 순수전기차 가격·제원·판매량 비교
+        </h1>
+        <p id="heroSub" class="sr-only">
+          한국·독일·미국·중국·일본 48종 순수전기차(BEV)의 출시 연도, 4개국 출시가, 제원, 2024~2026 분기별 판매량
+        </p>
       </div>
 
-      <!-- Right Controls: Period Selector, Currency, Language, Theme Mode -->
-      <div class="flex items-center gap-1 sm:gap-2 ml-auto sm:ml-0">
-        <div class="flex items-center gap-1 bg-slate-100 dark:bg-slate-900/90 border border-slate-300 dark:border-slate-800 rounded-lg px-2 sm:px-2.5 py-1.5">
-          <label for="globalPeriodSelect" id="periodLabelText" class="text-xs text-slate-500 dark:text-slate-400 hidden lg:inline">기준 기간</label>
-          <select id="globalPeriodSelect" aria-label="기준 기간" class="bg-transparent text-xs sm:text-sm font-semibold text-sky-600 dark:text-sky-400 focus:outline-none cursor-pointer max-w-[130px] sm:max-w-none"></select>
+      <!-- Right Controls -->
+      <div class="flex items-center gap-1.5 ml-auto sm:ml-0">
+        <div class="flex items-center gap-1.5 rounded-lg border border-neutral-200 dark:border-[#2a303c] bg-neutral-50 dark:bg-[#161920] px-2 sm:px-2.5 py-1.5">
+          <label for="globalPeriodSelect" id="periodLabelText" class="text-[11px] text-neutral-500 dark:text-neutral-400 hidden lg:inline">기간</label>
+          <select id="globalPeriodSelect" aria-label="기준 기간" class="bg-transparent text-xs font-semibold text-neutral-900 dark:text-neutral-100 focus:outline-none cursor-pointer max-w-[125px] sm:max-w-none"></select>
         </div>
 
-        <button id="currencyToggleBtn" type="button" data-action="currency" class="px-2 sm:px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition flex items-center gap-1 shrink-0" title="통화 표기 전환">
-          <span aria-hidden="true">💱</span>
+        <button id="currencyToggleBtn" type="button" data-action="currency" class="control-btn shrink-0" title="통화 표기 전환">
           <span id="currencyToggleShortLabel" class="sm:hidden">현지</span>
           <span id="currencyToggleLabel" class="hidden sm:inline">현지 통화</span>
         </button>
 
-        <button id="langToggleBtn" type="button" data-action="lang" class="px-2 sm:px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 transition flex items-center gap-1 shrink-0" title="한국어 / English 전환">
-          <span aria-hidden="true">🌐</span>
+        <button id="langToggleBtn" type="button" data-action="lang" class="control-btn shrink-0 font-semibold" title="한국어 / English 전환">
           <span id="langToggleLabel">EN</span>
         </button>
 
-        <button id="themeToggleBtn" type="button" data-action="theme" class="px-2 sm:px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 transition flex items-center gap-1 shrink-0" title="Normal Mode / Night Mode 전환">
-          <span id="themeToggleIcon" aria-hidden="true">🌙</span>
-          <span id="themeToggleLabel" class="hidden md:inline">Night Mode</span>
+        <button id="themeToggleBtn" type="button" data-action="theme" class="control-btn shrink-0" aria-label="테마 전환" title="Light / Dark Mode">
+          <span id="themeToggleIcon" class="flex items-center" aria-hidden="true"></span>
+          <span id="themeToggleLabel" class="hidden lg:inline">다크 모드</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Main Container -->
-  <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-4 sm:space-y-5 pb-32">
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-4 sm:space-y-5 pb-28">
 
-    <!-- KPI Summary Cards -->
-    <section aria-label="핵심 지표 요약" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4" id="kpiSection"></section>
+    <!-- Unified Benchmark Bar (4-Column Single Strip) -->
+    <section aria-label="핵심 지표 요약" class="surface rounded-xl grid grid-cols-2 lg:grid-cols-4 divide-x divide-y lg:divide-y-0 divide-neutral-200/80 dark:divide-[#262b35] overflow-hidden" id="kpiSection"></section>
 
-    <!-- Structured 3-Tier Filter & Search Control Panel -->
-    <section aria-label="차량 필터 및 검색" class="glass-card p-3.5 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800/90 space-y-3">
-      
-      <!-- Tier 1: Multi-Select Country / Region Pills (with Exclude China Quick Preset) + Search + Sort -->
-      <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+    <!-- Streamlined Filter & View Toolbar -->
+    <section aria-label="차량 필터 및 검색" class="surface rounded-xl p-3 sm:p-4 space-y-3">
+      <!-- Row 1: Country Multi-Select + Search + Sort -->
+      <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-2.5">
         <div class="flex flex-wrap items-center gap-1.5" id="regionFilterGroup" role="group" aria-label="국가 다중 선택 필터"></div>
 
         <div class="grid grid-cols-1 sm:flex items-center gap-2 w-full xl:w-auto shrink-0">
-          <div class="relative flex-1 sm:w-60">
+          <div class="relative flex-1 sm:w-56">
+            <svg class="w-3.5 h-3.5 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+            </svg>
             <input
               type="search"
               id="searchInput"
-              aria-label="모델명, 브랜드, 키워드 검색"
-              placeholder="모델명, 브랜드, 키워드 검색..."
-              class="w-full bg-white dark:bg-slate-900/90 border border-slate-300 dark:border-slate-700/80 rounded-xl pl-8 pr-3 py-2 sm:py-1.5 text-xs sm:text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-sky-500"
+              aria-label="모델명, 브랜드 검색"
+              placeholder="모델명, 브랜드 검색..."
+              class="w-full bg-neutral-50 dark:bg-[#0e1014] border border-neutral-200 dark:border-[#2a303c] rounded-lg pl-8 pr-3 py-1.5 text-xs text-neutral-900 dark:text-white placeholder-neutral-400 dark:placeholder-neutral-500 focus:outline-none focus:border-blue-600 dark:focus:border-blue-500"
             />
-            <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs" aria-hidden="true">🔍</span>
           </div>
 
-          <select id="sortSelect" aria-label="정렬 기준" class="w-full sm:w-auto bg-white dark:bg-slate-900/90 border border-slate-300 dark:border-slate-700/80 rounded-xl px-3 py-2 sm:py-1.5 text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-200 focus:outline-none focus:border-sky-500 cursor-pointer"></select>
+          <select id="sortSelect" aria-label="정렬 기준" class="w-full sm:w-auto bg-neutral-50 dark:bg-[#0e1014] border border-neutral-200 dark:border-[#2a303c] rounded-lg px-2.5 py-1.5 text-xs font-medium text-neutral-800 dark:text-neutral-200 focus:outline-none focus:border-blue-600 dark:focus:border-blue-500 cursor-pointer"></select>
         </div>
       </div>
 
-      <!-- Tier 2: Manufacturer Brand Selector -->
-      <div class="pt-2.5 sm:pt-3 border-t border-slate-200/80 dark:border-slate-800/80 flex items-start sm:items-center gap-2">
-        <span id="brandRowLabel" class="text-[11px] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider shrink-0 pt-1 sm:pt-0">
-          브랜드
-        </span>
-        <div class="flex flex-wrap items-center gap-1.5 flex-1" id="brandFilterGroup"></div>
-      </div>
+      <!-- Row 2: Brand Filter Chips -->
+      <div class="pt-2.5 border-t border-neutral-100 dark:border-[#222730] flex flex-wrap items-center gap-1.5" id="brandFilterGroup"></div>
 
-      <!-- Tier 3: Segment & Quick Specification Toggles + Result Counter -->
-      <div class="pt-2.5 sm:pt-3 border-t border-slate-200/80 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-2.5">
-        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-          <span id="specRowLabel" class="text-[11px] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider mr-0.5 hidden sm:inline">
-            세부 조건
-          </span>
-          <select id="segmentFilter" aria-label="차종 필터" class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-300 focus:outline-none cursor-pointer"></select>
+      <!-- Row 3: Specs + Reset + Count + Segmented View Switcher -->
+      <div class="pt-2.5 border-t border-neutral-100 dark:border-[#222730] flex flex-col md:flex-row md:items-center justify-between gap-2.5">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <select id="segmentFilter" aria-label="차종 필터" class="bg-white dark:bg-[#161920] border border-neutral-200 dark:border-[#2a303c] rounded-md px-2.5 py-1 text-xs font-medium text-neutral-700 dark:text-neutral-300 focus:outline-none cursor-pointer"></select>
 
-          <button id="filter800V" type="button" data-action="quick" data-key="800v" aria-pressed="false" class="quick-toggle">
-            ⚡ 800V+ 초급속
-          </button>
           <button id="filterNewOnly" type="button" data-action="quick" data-key="new" aria-pressed="false" class="quick-toggle">
-            🆕 신차·최신형
+            2026 신차
+          </button>
+          <button id="filter800V" type="button" data-action="quick" data-key="800v" aria-pressed="false" class="quick-toggle">
+            800V+ 초급속
           </button>
           <button id="filterBestOnly" type="button" data-action="quick" data-key="best" aria-pressed="false" class="quick-toggle">
-            🔥 베스트셀러
+            베스트셀러
           </button>
-          <button id="resetFiltersBtn" type="button" data-action="reset" class="px-2 py-1 rounded-lg text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-rose-500 dark:hover:text-rose-400 transition">
-            ↺ 필터 초기화
+          <button id="resetFiltersBtn" type="button" data-action="reset" class="px-2 py-1 rounded-md text-xs text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white transition-colors">
+            초기화
           </button>
         </div>
 
-        <div class="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-2 ml-auto">
-          <span id="resultCountWrapper"></span>
+        <div class="flex items-center justify-between md:justify-end gap-3">
+          <span id="resultCountWrapper" class="text-xs text-neutral-500 dark:text-neutral-400 tabular-nums"></span>
+
+          <div class="grid grid-cols-3 sm:inline-flex items-center p-0.5 rounded-lg bg-neutral-100 dark:bg-[#0e1014] border border-neutral-200/80 dark:border-[#262b35]" id="viewTabs" role="tablist">
+            <button data-action="view" data-view="cards" role="tab" aria-selected="true" type="button" class="view-tab active">
+              <span id="tabCardsLabel">카드</span>
+            </button>
+            <button data-action="view" data-view="table" role="tab" aria-selected="false" type="button" class="view-tab">
+              <span id="tabTableLabel">비교표</span>
+            </button>
+            <button data-action="view" data-view="charts" role="tab" aria-selected="false" type="button" class="view-tab">
+              <span id="tabChartsLabel">차트</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
-
-    <!-- View Mode Navigation Tabs (Full-Width 3-Col Grid on Mobile) -->
-    <nav aria-label="뷰 모드 전환" class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
-      <div class="grid grid-cols-3 sm:flex items-center gap-1.5 sm:gap-2 w-full sm:w-auto" id="viewTabs" role="tablist">
-        <button data-action="view" data-view="cards" role="tab" aria-selected="true" type="button" class="view-tab active px-2 sm:px-4 py-2 rounded-xl text-[11px] sm:text-sm font-semibold flex items-center justify-center gap-1 sm:gap-1.5 transition text-center">
-          <span aria-hidden="true">🗂️</span> <span id="tabCardsLabel" class="truncate">차량 카드 & 4개국 가격</span>
-        </button>
-        <button data-action="view" data-view="table" role="tab" aria-selected="false" type="button" class="view-tab px-2 sm:px-4 py-2 rounded-xl text-[11px] sm:text-sm font-semibold flex items-center justify-center gap-1 sm:gap-1.5 transition text-center">
-          <span aria-hidden="true">📋</span> <span id="tabTableLabel" class="truncate">전체 스펙·가격 일람표</span>
-        </button>
-        <button data-action="view" data-view="charts" role="tab" aria-selected="false" type="button" class="view-tab px-2 sm:px-4 py-2 rounded-xl text-[11px] sm:text-sm font-semibold flex items-center justify-center gap-1 sm:gap-1.5 transition text-center">
-          <span aria-hidden="true">📈</span> <span id="tabChartsLabel" class="truncate">판매 추이 & 분석 차트</span>
-        </button>
-      </div>
-
-      <div class="text-xs text-slate-500 dark:text-slate-400 hidden md:block" id="compareHintText"></div>
-    </nav>
 
     <!-- VIEW 1: Vehicle Cards Grid -->
     <section id="view-cards" aria-label="전기차 비교 카드 목록" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5"></section>
 
     <!-- VIEW 2: Comprehensive Table View -->
     <section id="view-table" aria-label="전기차 전체 비교표" class="hidden">
-      <div class="glass-card rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+      <div class="surface rounded-xl overflow-hidden">
         <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <table class="w-full text-left border-collapse text-xs">
             <thead>
-              <tr id="tableHeadRow" class="bg-slate-100 dark:bg-slate-900/95 border-b border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 font-semibold whitespace-nowrap"></tr>
+              <tr id="tableHeadRow" class="bg-neutral-50 dark:bg-[#11141a] border-b border-neutral-200 dark:border-[#262b35] text-neutral-500 dark:text-neutral-400 font-semibold whitespace-nowrap"></tr>
             </thead>
-            <tbody id="evTableBody" class="divide-y divide-slate-200 dark:divide-slate-800/70 font-mono text-xs"></tbody>
+            <tbody id="evTableBody" class="divide-y divide-neutral-100 dark:divide-[#222730] tabular-nums"></tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <!-- VIEW 3: Analytics & Quarterly Sales Charts (Chart.js Lazy-Loaded on Demand) -->
-    <section id="view-charts" aria-label="분기별 판매량 및 가격 분석 차트" class="hidden space-y-5 sm:space-y-6">
-      <div id="chartLoading" class="hidden text-center py-6 text-xs text-slate-400 font-mono">차트를 불러오는 중...</div>
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
-        <div class="glass-card p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+    <!-- VIEW 3: Analytics & Quarterly Sales Charts (Chart.js Lazy-Loaded) -->
+    <section id="view-charts" aria-label="분기별 판매량 및 가격 분석 차트" class="hidden space-y-5">
+      <div id="chartLoading" class="hidden text-center py-6 text-xs text-neutral-400">차트를 불러오는 중...</div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
+        <div class="surface p-4 sm:p-5 rounded-xl">
           <div class="mb-4">
-            <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <span aria-hidden="true">🏆</span> <span id="chartSalesTitle"></span>
-            </h2>
-            <p id="chartSalesSub" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5"></p>
+            <h2 id="chartSalesTitle" class="text-sm font-semibold text-neutral-950 dark:text-white"></h2>
+            <p id="chartSalesSub" class="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5"></p>
           </div>
           <div class="h-72 sm:h-80"><canvas id="topModelsBarChart"></canvas></div>
         </div>
 
-        <div class="glass-card p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+        <div class="surface p-4 sm:p-5 rounded-xl">
           <div class="mb-4">
-            <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <span aria-hidden="true">📈</span> <span id="chartBrandTitle"></span>
-            </h2>
-            <p id="chartBrandSub" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5"></p>
+            <h2 id="chartBrandTitle" class="text-sm font-semibold text-neutral-950 dark:text-white"></h2>
+            <p id="chartBrandSub" class="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5"></p>
           </div>
           <div class="h-72 sm:h-80"><canvas id="brandTrendLineChart"></canvas></div>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
-        <div class="glass-card p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
+        <div class="surface p-4 sm:p-5 rounded-xl">
           <div class="mb-4">
-            <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <span aria-hidden="true">🌍</span> <span id="chartPriceTitle"></span>
-            </h2>
-            <p id="chartPriceSub" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5"></p>
+            <h2 id="chartPriceTitle" class="text-sm font-semibold text-neutral-950 dark:text-white"></h2>
+            <p id="chartPriceSub" class="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5"></p>
           </div>
           <div class="h-72 sm:h-80"><canvas id="regionalPriceBarChart"></canvas></div>
         </div>
 
-        <div class="glass-card p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+        <div class="surface p-4 sm:p-5 rounded-xl">
           <div class="mb-4">
-            <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <span aria-hidden="true">🎯</span> <span id="chartScatterTitle"></span>
-            </h2>
-            <p id="chartScatterSub" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5"></p>
+            <h2 id="chartScatterTitle" class="text-sm font-semibold text-neutral-950 dark:text-white"></h2>
+            <p id="chartScatterSub" class="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5"></p>
           </div>
           <div class="h-72 sm:h-80"><canvas id="priceRangeScatterChart"></canvas></div>
         </div>
@@ -325,8 +297,8 @@
     </section>
 
     <!-- Non-intrusive Google AdSense Banner -->
-    <aside aria-label="스폰서 광고" class="glass-card px-4 py-3 rounded-2xl border border-slate-200/80 dark:border-slate-800/70 overflow-hidden">
-      <div id="sponsoredLabel" class="text-[10px] font-mono uppercase tracking-widest text-slate-400 dark:text-slate-600 mb-1.5 text-center">
+    <aside aria-label="스폰서 광고" class="surface px-4 py-3 rounded-xl overflow-hidden">
+      <div id="sponsoredLabel" class="text-[10px] tracking-wider text-neutral-400 dark:text-neutral-600 mb-1.5 text-center">
         Sponsored
       </div>
       <ins class="adsbygoogle"
@@ -340,38 +312,38 @@
       </script>
     </aside>
 
-    <!-- Crawlable FAQ Section (Matches JSON-LD FAQPage Schema for Google Rich Results) -->
-    <section id="aboutSection" class="glass-card p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800/80 text-xs text-slate-600 dark:text-slate-400 space-y-3">
-      <h2 class="text-sm font-bold text-slate-900 dark:text-white">자주 묻는 질문 (FAQ)</h2>
+    <!-- Crawlable FAQ Section (Matches JSON-LD FAQPage Schema) -->
+    <section id="aboutSection" class="surface p-4 sm:p-5 rounded-xl text-xs text-neutral-600 dark:text-neutral-400 space-y-3">
+      <h2 class="text-sm font-semibold text-neutral-950 dark:text-white">자주 묻는 질문</h2>
       <div class="grid gap-4 md:grid-cols-3 leading-relaxed">
         <div>
-          <h3 class="font-semibold text-slate-800 dark:text-slate-200 mb-1">전 세계에서 가장 많이 팔리는 전기차는 무엇인가요?</h3>
+          <h3 class="font-medium text-neutral-900 dark:text-neutral-200 mb-1">전 세계에서 가장 많이 팔리는 전기차는 무엇인가요?</h3>
           <p>단일 모델 기준으로는 테슬라 모델 Y(주니퍼)와 모델 3(하이랜드)가 전 세계 순수전기차(BEV) 판매 1·2위를 기록하고 있으며, 제조사 연간 합산 기준으로는 2025년부터 BYD가 순수전기차 1위에 올랐습니다.</p>
         </div>
         <div>
-          <h3 class="font-semibold text-slate-800 dark:text-slate-200 mb-1">왜 같은 전기차인데 국가별 출시 가격이 다른가요?</h3>
+          <h3 class="font-medium text-neutral-900 dark:text-neutral-200 mb-1">왜 같은 전기차인데 국가별 출시 가격이 다른가요?</h3>
           <p>각국의 수입 관세, 현지 공장 생산 여부, 부가가치세(유럽 19% 등), 보조금 기준선에 맞춘 제조사의 가격 정책 차이 때문입니다. 상단의 원화/달러 환산 버튼으로 동일한 통화 기준에서 비교할 수 있습니다.</p>
         </div>
         <div>
-          <h3 class="font-semibold text-slate-800 dark:text-slate-200 mb-1">WLTP, EPA, CLTC 주행거리는 어떻게 다른가요?</h3>
+          <h3 class="font-medium text-neutral-900 dark:text-neutral-200 mb-1">WLTP, EPA, CLTC 주행거리는 어떻게 다른가요?</h3>
           <p>동일 차량 기준 일반적으로 중국 CLTC &gt; 유럽 WLTP &gt; 미국 EPA 및 한국 산업부 인증 순으로 주행거리 수치가 높게 측정됩니다. 각 차량 카드에 적용된 인증 기준이 함께 표기되어 있습니다.</p>
         </div>
       </div>
     </section>
 
     <!-- Data Verification & Sources Footnote -->
-    <footer id="footnoteSection" class="glass-card p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800/80 text-xs text-slate-600 dark:text-slate-400 space-y-2"></footer>
+    <footer id="footnoteSection" class="surface p-4 sm:p-5 rounded-xl text-xs text-neutral-500 dark:text-neutral-400 space-y-2"></footer>
 
   </main>
 
-  <!-- Floating Comparison Tray (Bottom Dock - Mobile Optimized) -->
-  <div id="compareDock" class="fixed bottom-0 inset-x-0 z-40 transform translate-y-full transition-transform duration-300">
+  <!-- Floating Comparison Tray -->
+  <div id="compareDock" class="fixed bottom-0 inset-x-0 z-40 transform translate-y-full transition-transform duration-200">
     <div class="max-w-5xl mx-auto px-3 sm:px-4 pb-3 sm:pb-4">
-      <div class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-sky-500/40 rounded-2xl p-2.5 sm:p-4 shadow-2xl shadow-sky-950/30 dark:shadow-sky-950/60 flex flex-col sm:flex-row items-center justify-between gap-2.5 sm:gap-3">
-        <div class="flex items-center gap-1.5 sm:gap-2.5 w-full sm:w-auto overflow-x-auto no-scrollbar" id="compareSlotList"></div>
+      <div class="bg-white/95 dark:bg-[#161920]/95 backdrop-blur-md border border-neutral-300 dark:border-[#343b49] rounded-xl p-2.5 sm:p-3 shadow-lg flex flex-col sm:flex-row items-center justify-between gap-2.5">
+        <div class="flex items-center gap-1.5 sm:gap-2 w-full sm:w-auto overflow-x-auto no-scrollbar" id="compareSlotList"></div>
         <div class="flex items-center gap-2 shrink-0 w-full sm:w-auto justify-end">
-          <button id="clearCompareBtn" type="button" data-action="clear-compare" class="px-3 py-2 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition shrink-0"></button>
-          <button id="openCompareModalBtn" type="button" data-action="open-compare" class="flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white shadow-lg shadow-sky-500/25 transition text-center">
+          <button id="clearCompareBtn" type="button" data-action="clear-compare" class="control-btn py-1.5"></button>
+          <button id="openCompareModalBtn" type="button" data-action="open-compare" class="flex-1 sm:flex-initial px-4 py-1.5 rounded-lg text-xs font-semibold bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-white dark:hover:bg-neutral-200 dark:text-neutral-950 transition-colors text-center">
             <span id="openCompareBtnText"></span> (<span id="compareCountBadge">0</span>/4)
           </button>
         </div>
@@ -380,18 +352,18 @@
   </div>
 
   <!-- Head-to-Head Comparison Modal -->
-  <div id="compareModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-6 bg-slate-950/70 backdrop-blur-md">
-    <div class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-2xl sm:rounded-3xl max-w-6xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
-      <div class="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+  <div id="compareModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-6 bg-black/55 backdrop-blur-sm">
+    <div class="bg-white dark:bg-[#161920] border border-neutral-200 dark:border-[#2a303c] rounded-2xl max-w-6xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-4 sm:px-6 py-3.5 border-b border-neutral-200 dark:border-[#262b35] flex items-center justify-between gap-2">
         <div class="min-w-0">
-          <h2 id="modalTitle" class="text-base sm:text-xl font-bold text-slate-900 dark:text-white truncate"></h2>
-          <p id="modalSub" class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate"></p>
+          <h2 id="modalTitle" class="text-base sm:text-lg font-bold text-neutral-950 dark:text-white truncate"></h2>
+          <p id="modalSub" class="text-xs text-neutral-500 dark:text-neutral-400 truncate"></p>
         </div>
-        <button id="closeCompareModalBtn" type="button" data-action="close-compare" aria-label="비교 창 닫기" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center text-base sm:text-lg font-bold transition shrink-0">
+        <button id="closeCompareModalBtn" type="button" data-action="close-compare" aria-label="비교 창 닫기" class="w-8 h-8 rounded-lg border border-neutral-200 dark:border-[#2a303c] hover:bg-neutral-100 dark:hover:bg-[#222730] text-neutral-600 dark:text-neutral-300 flex items-center justify-center text-sm font-medium transition-colors shrink-0">
           ✕
         </button>
       </div>
-      <div class="p-3 sm:p-6 overflow-y-auto space-y-6" id="compareModalBody"></div>
+      <div class="p-3 sm:p-6 overflow-y-auto" id="compareModalBody"></div>
     </div>
   </div>
 
