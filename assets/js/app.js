@@ -27,7 +27,7 @@
     DE: "#d97706",
     JP: "#4f46e5"
   };
-  const QUICK_FILTERS = { new: "onlyNew", "800v": "only800V", best: "onlyBestSeller" };
+  const QUICK_FILTERS = { new: "onlyNew", "800v": "only800V", fcev: "onlyFcev", best: "onlyBestSeller" };
 
   // Minimal 14px SVG icons (no emoji chrome)
   const ICON = {
@@ -70,6 +70,14 @@
 
   const $ = id => document.getElementById(id);
   const isNewModel = ev => ev.releaseYear >= NEW_LAUNCH_YEAR;
+  const isFCEV = ev => ev.powertrain === "FCEV";
+  const energyText = ev =>
+    isFCEV(ev)
+      ? ev.specs.batteryKwh >= 10
+        ? `${ev.specs.hydrogenKg}kg H₂ + ${ev.specs.batteryKwh}kWh`
+        : `${ev.specs.hydrogenKg}kg H₂`
+      : `${ev.specs.batteryKwh}kWh ${ev.specs.batteryType || ""}`.trim();
+  const chargeMetaText = ev => (isFCEV(ev) ? "700 bar H₂" : `${ev.specs.chargingKw}kW · ${ev.specs.architectureV}V`);
 
   // ---------------------------------------------------------------- state
   const prefs = loadPrefs();
@@ -86,6 +94,7 @@
     sortBy: "year-desc",
     only800V: false,
     onlyNew: false,
+    onlyFcev: false,
     onlyBestSeller: false,
     currencyMode: CURRENCY_ORDER.includes(prefs.currencyMode) ? prefs.currencyMode : "local",
     activeView: "cards",
@@ -256,8 +265,9 @@
       if (!isRegionMatch(ev.origin)) return false;
       if (state.selectedBrands.size && !state.selectedBrands.has(ev.brand)) return false;
       if (state.segment !== "ALL" && ev.segmentCode !== state.segment) return false;
-      if (state.only800V && ev.specs.architectureV < 800) return false;
+      if (state.only800V && (isFCEV(ev) || ev.specs.architectureV < 800)) return false;
       if (state.onlyNew && !isNewModel(ev)) return false;
+      if (state.onlyFcev && !isFCEV(ev)) return false;
       if (state.onlyBestSeller && !ev.isBestSeller) return false;
       if (q && !SEARCH_INDEX.get(ev.id).includes(q)) return false;
       return true;
@@ -285,6 +295,7 @@
     $("segmentFilter").innerHTML = optionsHtml(Object.entries(d.segments), state.segment);
 
     $("filter800V").textContent = d.filter800V;
+    $("filterFcevOnly").textContent = d.filterFcevOnly;
     $("filterNewOnly").textContent = d.filterNewOnly;
     $("filterBestOnly").textContent = d.filterBestOnly;
     $("resetFiltersBtn").textContent = d.resetBtn;
@@ -401,7 +412,9 @@
     const p = periodLabel();
 
     let seller = pool[0], sellerVal = salesFor(pool[0]);
-    let range = pool[0], accel = pool[0], charge = pool[0];
+    let range = pool[0], accel = pool[0];
+    const chargePool = pool.some(ev => !isFCEV(ev)) ? pool.filter(ev => !isFCEV(ev)) : pool;
+    let charge = chargePool[0];
 
     for (let i = 1; i < pool.length; i++) {
       const ev = pool[i];
@@ -409,14 +422,20 @@
       if (s > sellerVal) { seller = ev; sellerVal = s; }
       if (ev.specs.rangeKm > range.specs.rangeKm) range = ev;
       if (ev.specs.zeroToHundred < accel.specs.zeroToHundred) accel = ev;
-      if (ev.specs.chargeTimeMin < charge.specs.chargeTimeMin) charge = ev;
     }
+    for (let i = 1; i < chargePool.length; i++) {
+      if (chargePool[i].specs.chargeTimeMin < charge.specs.chargeTimeMin) charge = chargePool[i];
+    }
+
+    const chargeValText = isFCEV(charge)
+      ? `${charge.specs.chargeTimeMin} min · 700 bar H₂`
+      : d.chargeVal(charge.specs.chargeTimeMin, charge.specs.architectureV, charge.specs.chargingKw);
 
     const items = [
       { title: d.salesTitle(p), ev: seller, val: d.salesVal(fmt(sellerVal)) },
       { title: d.rangeTitle, ev: range, val: `${range.specs.rangeKm} km (${range.rangeCycle})` },
       { title: d.accelTitle, ev: accel, val: d.accelVal(accel.specs.zeroToHundred, accel.specs.powerHp) },
-      { title: d.chargeTitle, ev: charge, val: d.chargeVal(charge.specs.chargeTimeMin, charge.specs.architectureV, charge.specs.chargingKw) }
+      { title: isFCEV(charge) ? d.metricH2Refuel : d.chargeTitle, ev: charge, val: chargeValText }
     ];
 
     $("kpiSection").innerHTML = items
@@ -493,7 +512,10 @@
               class="w-full h-full ${ev.imageFit === "contain" ? "object-contain p-3" : "object-cover object-center"}"
             />
             <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-black/65 text-white text-[11px] font-semibold tabular-nums">${index + 1}</span>
-            ${isNewModel(ev) ? `<span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md bg-blue-600 text-white text-[10px] font-semibold tracking-wide">2026 NEW</span>` : ""}
+            <div class="absolute top-2.5 right-2.5 flex items-center gap-1">
+              ${isFCEV(ev) ? `<span class="px-2 py-0.5 rounded-md bg-teal-600 text-white text-[10px] font-semibold tracking-wide">H₂ FCEV</span>` : ""}
+              ${isNewModel(ev) ? `<span class="px-2 py-0.5 rounded-md bg-blue-600 text-white text-[10px] font-semibold tracking-wide">2026 NEW</span>` : ""}
+            </div>
           </div>
 
           <!-- Card Body -->
@@ -513,12 +535,12 @@
               <div class="pr-2">
                 <div class="text-[10px] text-neutral-400 dark:text-neutral-500">${d.metricRange}</div>
                 <div class="text-sm font-bold text-neutral-950 dark:text-white tabular-nums mt-0.5">${ev.specs.rangeKm} km</div>
-                <div class="text-[10px] text-neutral-500 dark:text-neutral-400 tabular-nums truncate">${ev.rangeCycle} · ${ev.specs.batteryKwh}kWh ${ev.specs.batteryType || ""}</div>
+                <div class="text-[10px] text-neutral-500 dark:text-neutral-400 tabular-nums truncate">${ev.rangeCycle} · ${energyText(ev)}</div>
               </div>
               <div class="px-2">
-                <div class="text-[10px] text-neutral-400 dark:text-neutral-500">${d.metricCharge}</div>
+                <div class="text-[10px] text-neutral-400 dark:text-neutral-500">${isFCEV(ev) ? d.metricH2Refuel : d.metricCharge}</div>
                 <div class="text-sm font-bold text-neutral-950 dark:text-white tabular-nums mt-0.5">${ev.specs.chargeTimeMin} min</div>
-                <div class="text-[10px] text-neutral-500 dark:text-neutral-400 tabular-nums truncate">${ev.specs.chargingKw}kW · ${ev.specs.architectureV}V</div>
+                <div class="text-[10px] text-neutral-500 dark:text-neutral-400 tabular-nums truncate">${chargeMetaText(ev)}</div>
               </div>
               <div class="pl-2">
                 <div class="text-[10px] text-neutral-400 dark:text-neutral-500">${d.metricPerf}</div>
@@ -653,6 +675,7 @@
                 <div class="min-w-0">
                   <div class="font-semibold text-neutral-950 dark:text-white flex items-center gap-1.5">
                     <span class="truncate">${ev.name}</span>
+                    ${isFCEV(ev) ? `<span class="px-1 py-0.5 rounded bg-teal-600 text-white text-[9px] font-semibold shrink-0">H₂</span>` : ""}
                     ${isNewModel(ev) ? `<span class="px-1 py-0.5 rounded bg-blue-600 text-white text-[9px] font-semibold shrink-0">NEW</span>` : ""}
                   </div>
                   <div class="text-[11px] text-neutral-500 dark:text-neutral-400 truncate">${subName(ev)}</div>
@@ -666,11 +689,11 @@
             <td class="py-2.5 px-3 text-right text-neutral-700 dark:text-neutral-300">${formatPrice(ev.prices.cn, "cn")}</td>
             <td class="py-2.5 px-3 text-right font-semibold text-neutral-950 dark:text-white">${formatPrice(ev.prices.kr, "kr")}</td>
             <td class="py-2.5 px-3 text-right text-neutral-700 dark:text-neutral-300">${formatPrice(ev.prices.eu, "eu")}</td>
-            <td class="py-2.5 px-3 text-right text-neutral-700 dark:text-neutral-300">${ev.specs.batteryKwh} kWh <span class="text-[10px] text-neutral-400">${ev.specs.batteryType || ""}</span></td>
+            <td class="py-2.5 px-3 text-right text-neutral-700 dark:text-neutral-300">${energyText(ev)}</td>
             <td class="py-2.5 px-3 text-right font-semibold text-neutral-950 dark:text-white">${ev.specs.rangeKm} km <span class="text-[10px] font-normal text-neutral-400">${ev.rangeCycle}</span></td>
             <td class="py-2.5 px-3 text-right text-neutral-700 dark:text-neutral-300">${ev.specs.powerHp} hp</td>
             <td class="py-2.5 px-3 text-right text-neutral-700 dark:text-neutral-300">${ev.specs.zeroToHundred}s</td>
-            <td class="py-2.5 px-3 text-right text-neutral-700 dark:text-neutral-300">${ev.specs.chargeTimeMin}m · ${ev.specs.architectureV}V</td>
+            <td class="py-2.5 px-3 text-right text-neutral-700 dark:text-neutral-300">${ev.specs.chargeTimeMin}m · ${chargeMetaText(ev)}</td>
             <td class="py-2.5 px-3 text-center">
               <div class="inline-flex items-center gap-1.5">
                 ${url ? `<a href="${url}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded text-[11px] font-medium text-neutral-600 hover:text-blue-600 dark:text-neutral-400 dark:hover:text-blue-400">${d.officialSiteShort}</a>` : ""}
@@ -942,10 +965,10 @@
             ${row(r.cnPrice, m => formatPrice(m.prices.cn, "cn"))}
             ${row(r.euPrice, m => formatPrice(m.prices.eu, "eu"))}
             ${winRow(r.range, m => m.specs.rangeKm, Math.max, m => `${m.specs.rangeKm} km <span class="text-[10px] font-normal text-neutral-400">${m.rangeCycle}</span>`)}
-            ${winRow(r.battery, m => m.specs.batteryKwh, Math.max, m => `${m.specs.batteryKwh} kWh <span class="text-[10px] font-normal text-neutral-400">${m.specs.batteryType || ""}</span>`)}
+            ${row(r.battery, m => energyText(m))}
             ${winRow(r.power, m => m.specs.powerHp, Math.max, m => `${m.specs.powerHp} hp`)}
             ${winRow(r.accel, m => m.specs.zeroToHundred, Math.min, m => `${m.specs.zeroToHundred}s`)}
-            ${winRow(r.charge, m => m.specs.chargeTimeMin, Math.min, m => `${m.specs.chargeTimeMin} min (${m.specs.chargingKw} kW · ${m.specs.architectureV}V)`)}
+            ${winRow(r.charge, m => m.specs.chargeTimeMin, Math.min, m => `${m.specs.chargeTimeMin} min (${chargeMetaText(m)})`)}
             ${row(r.driveSpeed, m => `${m.specs.drivetrain} · ${m.specs.topSpeedKmh} km/h`)}
             ${row(r.lengthWeight, m => `${m.specs.lengthMm ? `${fmt(m.specs.lengthMm)} mm` : "—"} · ${fmt(m.specs.weightKg)} kg`)}
             ${row(r.v2l, m => m.specs.v2l ? `<span class="text-emerald-700 dark:text-emerald-400 font-medium">${d.v2lYes}</span>` : `<span class="text-neutral-400">${d.v2lNo}</span>`)}
@@ -1036,7 +1059,7 @@
       renderResults();
     },
     reset: () => {
-      Object.assign(state, { segment: "ALL", searchQuery: "", only800V: false, onlyNew: false, onlyBestSeller: false });
+      Object.assign(state, { segment: "ALL", searchQuery: "", only800V: false, onlyNew: false, onlyFcev: false, onlyBestSeller: false });
       state.selectedRegions.clear();
       state.selectedBrands.clear();
       $("searchInput").value = "";

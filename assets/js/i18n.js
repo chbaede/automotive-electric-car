@@ -5,12 +5,12 @@
 const I18N = {
   ko: {
     meta: {
-      title: "전기차 비교 2026 | 글로벌 48종 순수전기차 가격·주행거리·판매량 - EV Global Hub",
+      title: "전기차·수소차 비교 2026 | 글로벌 51종 BEV·FCEV 가격·주행거리·판매량 - EV Global Hub",
       description:
-        "테슬라 모델 Y, 아이오닉 9·6, 기아 EV3·EV5, 제네시스 GV60, 폭스바겐 ID.4·ID.5·ID.7, BMW iX3·i5, 벤츠 CLA·GLC EQ, 포르쉐 마칸·타이칸, BYD, 샤오미 YU7, 토요타 bZ4X 등 48종 순수전기차(BEV)의 4개국 가격, 제원, 출시 연도, 분기별 판매량을 비교하세요."
+        "테슬라 모델 Y, 아이오닉 9·6, 디 올 뉴 넥쏘, 토요타 미라이, 기아 EV3·EV5, 폭스바겐 ID.4·ID.5·ID.7, BMW iX3·i5, 벤츠 CLA·GLC EQ, BYD 등 51종 순수전기차(BEV)·수소전기차(FCEV)의 4개국 가격, 제원, 출시 연도, 분기별 판매량을 비교하세요."
     },
-    heroTitle: "글로벌 순수전기차 가격·제원·판매량 비교",
-    heroSub: "한국·독일·미국·중국·일본 48종 순수전기차(BEV)의 출시 연도, 4개국 출시가, 제원, 2024~2026 분기별 판매량",
+    heroTitle: "글로벌 전기차·수소차 가격·제원·판매량 비교",
+    heroSub: "한국·독일·미국·중국·일본 51종 순수전기차(BEV)·수소전기차(FCEV)의 출시 연도, 4개국 출시가, 제원, 2024~2026 분기별 판매량",
     periodLabel: "기간",
     periods: {
       "2026 Q3": "2026년 3분기",
@@ -52,6 +52,7 @@ const I18N = {
     excludeCNChip: "중국 제외",
     multiRegionHint: "여러 국가를 함께 선택할 수 있습니다",
     filter800V: "800V+ 초급속",
+    filterFcevOnly: "수소차 (FCEV)",
     filterNewOnly: "2026 신차",
     filterBestOnly: "베스트셀러",
     resetBtn: "초기화",
@@ -83,6 +84,7 @@ const I18N = {
     notReleased: "미출시",
     metricRange: "주행거리",
     metricCharge: "급속충전",
+    metricH2Refuel: "수소 충전",
     metricPerf: "0–100 · 출력",
     detailsToggle: "주요 특징 및 출처",
     officialSiteBtn: "공식 홈페이지",
@@ -122,10 +124,10 @@ const I18N = {
       cnPrice: "중국 출시가",
       euPrice: "유럽 출시가",
       range: "인증 주행거리",
-      battery: "배터리 용량 · 종류",
+      battery: "배터리 · 수소탱크",
       power: "최고 출력",
       accel: "0 → 100 km/h",
-      charge: "급속충전 (10 → 80%)",
+      charge: "충전 (10-80% / H₂)",
       driveSpeed: "구동방식 · 최고속도",
       lengthWeight: "전장 · 공차중량",
       v2l: "V2L 외부전원",
@@ -141,7 +143,7 @@ const I18N = {
     footnoteHtml: `
       <h2 class="font-semibold text-neutral-900 dark:text-neutral-200">데이터 기준 및 출처</h2>
       <ul class="list-disc list-inside space-y-1 leading-relaxed">
-        <li><strong>순수전기차(BEV) 전용:</strong> 하이브리드(HEV·PHEV·EREV)는 차량 목록과 제조사 판매 집계에서 제외했습니다.</li>
+        <li><strong>무공해 전기차(BEV·FCEV) 전용:</strong> 순수 배터리 전기차(BEV 48종)와 승용 수소전기차(FCEV 3종)만 수록하며 내연기관·하이브리드(HEV·PHEV·EREV)는 제외했습니다.</li>
         <li><strong>제원·사진:</strong> 각 제조사 공식 제원표 기준이며, 인증 기준(<code>WLTP</code> / <code>EPA</code> / <code>CLTC</code>)이 다르면 주행거리 직접 비교에 유의해야 합니다. 차량 사진은 Wikimedia Commons 라이선스 이미지를 사용했습니다.</li>
         <li><strong>판매량:</strong> 모델별 분기 수치는 제조사 실적과 시장 자료 기반 추정치이며 최근 분기는 잠정치입니다.</li>
         <li><strong>가격·환율:</strong> 미국(USD MSRP), 중국(CNY 공식가), 한국(세제혜택 후·보조금 전), 유럽(EUR 독일 부가세 포함). 환산 기준 <code>1 USD = 1,380 KRW = 7.20 CNY = 0.92 EUR</code>.</li>
@@ -152,12 +154,12 @@ const I18N = {
 
   en: {
     meta: {
-      title: "EV Comparison 2026 | 48 Global Pure EV Prices, Range & Sales - EV Global Hub",
+      title: "EV & FCEV Comparison 2026 | 51 Global Electric & Hydrogen Cars - EV Global Hub",
       description:
-        "Compare 48 pure battery electric vehicles (BEVs) including Tesla Model Y, Hyundai IONIQ 9 & 6, Kia EV3 & EV5, Genesis GV60, VW ID.4, ID.5 & ID.7, BMW iX3 & i5, Mercedes CLA & GLC EQ, Porsche Macan & Taycan, BYD, Xiaomi YU7 and Toyota bZ4X across 4 markets."
+        "Compare 51 zero-emission pure electric (BEV) and hydrogen fuel-cell (FCEV) vehicles including Tesla Model Y, Hyundai IONIQ 9 & NEXO, Toyota Mirai, VW ID.4/ID.5/ID.7, BMW iX3, Mercedes CLA & GLC EQ, and BYD across 4 markets."
     },
-    heroTitle: "Global BEV Prices, Specs & Quarterly Sales",
-    heroSub: "Launch years, 4-region prices, verified specs and 2024–2026 quarterly sales across 48 pure electric vehicles",
+    heroTitle: "Global BEV & Hydrogen FCEV Prices, Specs & Sales",
+    heroSub: "Launch years, 4-region prices, verified specs and 2024–2026 quarterly sales across 51 pure BEVs and hydrogen FCEVs",
     periodLabel: "Period",
     periods: {
       "2026 Q3": "2026 Q3",
@@ -199,6 +201,7 @@ const I18N = {
     excludeCNChip: "Excl. China",
     multiRegionHint: "Select multiple countries at once",
     filter800V: "800V+",
+    filterFcevOnly: "Hydrogen (FCEV)",
     filterNewOnly: "2026 New",
     filterBestOnly: "Best-sellers",
     resetBtn: "Reset",
@@ -230,6 +233,7 @@ const I18N = {
     notReleased: "—",
     metricRange: "Range",
     metricCharge: "Fast charge",
+    metricH2Refuel: "H₂ refuel",
     metricPerf: "0–100 · Power",
     detailsToggle: "Highlights & source",
     officialSiteBtn: "Official site",
@@ -269,10 +273,10 @@ const I18N = {
       cnPrice: "China price",
       euPrice: "Europe price",
       range: "Certified range",
-      battery: "Battery · Chemistry",
+      battery: "Battery / H₂ tank",
       power: "Max power",
       accel: "0 → 100 km/h",
-      charge: "Fast charge (10 → 80%)",
+      charge: "Charge / H₂ refuel",
       driveSpeed: "Drivetrain · Top speed",
       lengthWeight: "Length · Curb weight",
       v2l: "V2L power output",
@@ -304,7 +308,7 @@ const I18N = {
     footnoteHtml: `
       <h2 class="font-semibold text-neutral-900 dark:text-neutral-200">Data notes & sources</h2>
       <ul class="list-disc list-inside space-y-1 leading-relaxed">
-        <li><strong>Pure BEVs only:</strong> HEVs, PHEVs, and EREVs are excluded from both the vehicle list and automaker totals.</li>
+        <li><strong>Zero-emission only (BEV &amp; FCEV):</strong> Includes 48 pure battery EVs and 3 passenger hydrogen fuel-cell EVs; HEVs, PHEVs, and EREVs are excluded.</li>
         <li><strong>Specs & photos:</strong> Based on official manufacturer specs; each card states its range cycle (<code>WLTP</code> / <code>EPA</code> / <code>CLTC</code>). Vehicle photos are sourced from Wikimedia Commons.</li>
         <li><strong>Sales:</strong> Per-model quarterly figures are estimates derived from manufacturer releases and industry reports; recent quarters are preliminary.</li>
         <li><strong>Prices & FX:</strong> USA (USD MSRP before incentives), China (CNY official), South Korea (KRW after tax benefit, before subsidy), Europe (EUR, German price incl. VAT). Conversion: <code>1 USD = 1,380 KRW = 7.20 CNY = 0.92 EUR</code>.</li>
