@@ -480,7 +480,7 @@
       <article data-card-id="${ev.id}" class="ev-card cv-auto ${(selected ? COMPARE_CARD_ON : COMPARE_CARD_OFF).join(" ")}">
         <div>
           <!-- Unobstructed Vehicle Photo -->
-          <div class="relative aspect-[16/10] w-full bg-neutral-100 dark:bg-[#0e1014] overflow-hidden">
+          <div class="relative aspect-[16/10] w-full ${ev.imageFit === "contain" ? "bg-neutral-100 dark:bg-[#1e232d]" : "bg-neutral-100 dark:bg-[#0e1014]"} overflow-hidden">
             <img
               src="${imgSrc}"
               alt="${brandLabel(ev)} ${ev.name}"
@@ -490,7 +490,7 @@
               decoding="async"
               referrerpolicy="no-referrer"
               data-seg="${ev.segmentCode}"
-              class="w-full h-full object-cover object-center"
+              class="w-full h-full ${ev.imageFit === "contain" ? "object-contain p-3" : "object-cover object-center"}"
             />
             <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-black/65 text-white text-[11px] font-semibold tabular-nums">${index + 1}</span>
             ${isNewModel(ev) ? `<span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md bg-blue-600 text-white text-[10px] font-semibold tracking-wide">2026 NEW</span>` : ""}
@@ -926,7 +926,7 @@
                 return `
                   <th scope="col" class="py-3 px-3 sm:px-4 min-w-[170px] sm:min-w-[190px] align-top">
                     <img src="${imgSrc}" alt="${m.name}" width="320" height="200" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-seg="${m.segmentCode}"
-                      class="w-full aspect-[16/10] object-cover rounded-lg mb-2.5 border border-neutral-200 dark:border-[#262b35]" />
+                      class="w-full aspect-[16/10] ${m.imageFit === "contain" ? "object-contain p-2 bg-neutral-100 dark:bg-[#1e232d]" : "object-cover"} rounded-lg mb-2.5 border border-neutral-200 dark:border-[#262b35]" />
                     <div class="text-[11px] font-normal text-neutral-500 dark:text-neutral-400"><span aria-hidden="true">${REGIONS[m.origin].flag}</span> ${brandLabel(m)} · ${segmentLabel(m)}</div>
                     <div class="text-sm font-bold text-neutral-950 dark:text-white mt-0.5">${m.name}</div>
                     <div class="text-[11px] font-normal text-neutral-500 dark:text-neutral-400 mt-0.5">${subName(m)}</div>
