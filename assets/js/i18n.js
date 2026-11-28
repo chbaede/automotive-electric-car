@@ -40,6 +40,7 @@ const I18N = {
     searchPlaceholder: "모델명, 브랜드, 키워드 검색...",
     sortLabel: "정렬 기준",
     sortOptions: {
+      "year-desc": "🆕 최신 출시 연도 순",
       "sales-desc": "📊 선택 기간 판매량 많은 순",
       "range-desc": "🔋 주행거리 긴 순 (km)",
       "power-desc": "🐎 최고출력 높은 순 (마력)",
@@ -48,8 +49,7 @@ const I18N = {
       "price-kr-asc": "🇰🇷 한국 출시가 낮은 순",
       "price-us-asc": "🇺🇸 미국 출시가 낮은 순",
       "price-cn-asc": "🇨🇳 중국 출시가 낮은 순",
-      "price-eu-asc": "🇪🇺 유럽 출시가 낮은 순",
-      "year-desc": "🆕 최신 출시 연도 순"
+      "price-eu-asc": "🇪🇺 유럽 출시가 낮은 순"
     },
     segments: { ALL: "모든 차종 (SUV/세단/트럭)", SUV: "SUV / 크로스오버", SEDAN: "세단 / 해치백", TRUCK: "픽업트럭" },
     excludeCNChip: "🚫 중국 제외 (KR·DE·US·JP)",
@@ -197,6 +197,7 @@ const I18N = {
     searchPlaceholder: "Search model, brand, keywords...",
     sortLabel: "Sort by",
     sortOptions: {
+      "year-desc": "🆕 Newest Launch Year First",
       "sales-desc": "📊 Highest Sales (Selected Period)",
       "range-desc": "🔋 Longest Range (km)",
       "power-desc": "🐎 Highest Power (hp)",
@@ -205,8 +206,7 @@ const I18N = {
       "price-kr-asc": "🇰🇷 Lowest Price in Korea",
       "price-us-asc": "🇺🇸 Lowest Price in USA",
       "price-cn-asc": "🇨🇳 Lowest Price in China",
-      "price-eu-asc": "🇪🇺 Lowest Price in Europe",
-      "year-desc": "🆕 Newest Model Year First"
+      "price-eu-asc": "🇪🇺 Lowest Price in Europe"
     },
     segments: { ALL: "All Segments (SUV/Sedan/Truck)", SUV: "SUV / Crossover", SEDAN: "Sedan / Hatchback", TRUCK: "Pickup Truck" },
     excludeCNChip: "🚫 Exclude China (KR·DE·US·JP)",

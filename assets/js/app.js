@@ -73,7 +73,7 @@
     selectedBrands: new Set(),
     segment: "ALL",
     searchQuery: "",
-    sortBy: "sales-desc",
+    sortBy: "year-desc",
     only800V: false,
     onlyNew: false,
     onlyBestSeller: false,
