@@ -57,12 +57,15 @@
     ALL_ORIGIN_CODES.map(code => [code, EV_DATA.filter(e => e.origin === code).length])
   );
   const NO_CN_COUNT = EV_DATA.length - (REGION_COUNTS.CN || 0);
+  const formatLaunchDate = ev =>
+    ev.releaseMonth ? `${ev.releaseYear}.${String(ev.releaseMonth).padStart(2, "0")}` : String(ev.releaseYear);
+  const releaseDateValue = ev => ev.releaseYear * 100 + (ev.releaseMonth || 0);
   const SEARCH_INDEX = new Map(
     EV_DATA.map(ev => [
       ev.id,
       [
         ev.brand, ev.brandKo, ev.name, ev.nameKo, ev.nameEn, ev.segment, ev.segmentEn,
-        ev.badge, ev.badgeEn, ev.specs.batteryType, String(ev.releaseYear),
+        ev.badge, ev.badgeEn, ev.specs.batteryType, String(ev.releaseYear), formatLaunchDate(ev),
         ...(ev.highlights || []), ...(ev.highlightsEn || [])
       ].filter(Boolean).join(" ").toLowerCase()
     ])
@@ -171,7 +174,7 @@
   const withTieBreak = primary => (a, b) => primary(a, b) || benzFirst(a, b) || salesFor(b) - salesFor(a);
 
   const SORTERS = {
-    "year-desc": withTieBreak((a, b) => b.releaseYear - a.releaseYear),
+    "year-desc": withTieBreak((a, b) => releaseDateValue(b) - releaseDateValue(a)),
     "sales-desc": withTieBreak((a, b) => salesFor(b) - salesFor(a)),
     "range-desc": withTieBreak((a, b) => b.specs.rangeKm - a.specs.rangeKm),
     "power-desc": withTieBreak((a, b) => b.specs.powerHp - a.specs.powerHp),
@@ -524,7 +527,7 @@
             <div>
               <div class="flex items-center justify-between gap-2 text-[11px] text-neutral-500 dark:text-neutral-400">
                 <span class="truncate"><span aria-hidden="true">${origin.flag}</span> ${brandLabel(ev)} · ${segmentLabel(ev)}</span>
-                <span class="tabular-nums shrink-0">${d.launchMeta(ev.releaseYear)}${ev.specs.lengthMm ? ` · ${fmt(ev.specs.lengthMm)}mm` : ""}</span>
+                <span class="tabular-nums shrink-0">${d.launchMeta(formatLaunchDate(ev))}${ev.specs.lengthMm ? ` · ${fmt(ev.specs.lengthMm)}mm` : ""}</span>
               </div>
               <h3 class="mt-1 text-base font-bold text-neutral-950 dark:text-white leading-snug">${ev.name}</h3>
               <p class="text-xs text-neutral-500 dark:text-neutral-400 truncate mt-0.5">${subName(ev)}</p>
@@ -683,7 +686,7 @@
               </div>
             </th>
             <td class="py-2.5 px-3 text-neutral-700 dark:text-neutral-300"><span aria-hidden="true">${origin.flag}</span> ${brandLabel(ev)}</td>
-            <td class="py-2.5 px-3 text-center text-neutral-600 dark:text-neutral-300">${ev.releaseYear}</td>
+            <td class="py-2.5 px-3 text-center text-neutral-600 dark:text-neutral-300">${formatLaunchDate(ev)}</td>
             <td class="py-2.5 px-3 text-right font-semibold text-neutral-950 dark:text-white">${sales > 0 ? `${fmt(sales)}${d.unitsSuffix}` : "—"}</td>
             <td class="py-2.5 px-3 text-right text-neutral-700 dark:text-neutral-300">${formatPrice(ev.prices.us, "us")}</td>
             <td class="py-2.5 px-3 text-right text-neutral-700 dark:text-neutral-300">${formatPrice(ev.prices.cn, "cn")}</td>
@@ -958,7 +961,7 @@
             </tr>
           </thead>
           <tbody class="divide-y divide-neutral-100 dark:divide-[#222730] tabular-nums">
-            ${row(r.launchYear, m => `<span class="font-semibold">${m.releaseYear}</span>`)}
+            ${row(r.launchYear, m => `<span class="font-semibold">${formatLaunchDate(m)}</span>`)}
             ${winRow(r.sales(periodLabel()), m => salesFor(m), Math.max, m => `${fmt(salesFor(m))}${d.unitsSuffix}`)}
             ${row(r.krPrice, m => `<span class="font-semibold">${formatPrice(m.prices.kr, "kr")}</span>`)}
             ${row(r.usPrice, m => formatPrice(m.prices.us, "us"))}
